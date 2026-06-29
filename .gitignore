@@ -1,0 +1,14 @@
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / agent tooling (local only)
+.claude/
+.cursor/
+.superpowers/
+
+# Logs and temp files
+*.log
+*.pid
+.server-*

@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smith Loop RV Park - Malvern, Arkansas</title>
+    <meta name="description" content="Full-service RV park in Malvern, Arkansas. Nightly, weekly, and monthly sites with complete hookups. Cottage rental available.">
+    <meta name="theme-color" content="#0e1b34">
+    <meta property="og:title" content="Smith Loop RV Park - Malvern, Arkansas">
+    <meta property="og:description" content="Full-service RV park in Malvern, Arkansas. Nightly, weekly, and monthly sites with complete hookups. Cottage rental available.">
+    <meta property="og:type" content="website">
+    <meta property="og:image" content="http://www.smithlooprvpark.com/assets/images/og-image.jpg">
+    <meta property="og:url" content="http://www.smithlooprvpark.com/">
+    <link rel="canonical" href="http://www.smithlooprvpark.com/">
+    <link rel="icon" type="image/svg+xml" href="assets/images/smith-loop-rv-park-logo-round.svg">
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "RVPark",
+        "name": "Smith Loop RV Park",
+        "description": "Full-service RV park in Malvern, Arkansas. Nightly, weekly, and monthly sites with complete hookups. Cottage rental available.",
+        "url": "http://www.smithlooprvpark.com",
+        "telephone": "+1-501-732-9535",
+        "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "1025 Smith Loop",
+            "addressLocality": "Malvern",
+            "addressRegion": "AR",
+            "postalCode": "72104",
+            "addressCountry": "US"
+        },
+        "priceRange": "$250-$550",
+        "openingHours": "Mo-Su 08:00-18:00",
+        "amenityFeature": [
+            { "@type": "LocationFeatureSpecification", "name": "Full Hookups (30/50 Amp, Water, Sewer)" },
+            { "@type": "LocationFeatureSpecification", "name": "Free WiFi" },
+            { "@type": "LocationFeatureSpecification", "name": "Pet Friendly" },
+            { "@type": "LocationFeatureSpecification", "name": "24/7 Park Access" }
+        ],
+        "numberOfRooms": 24,
+        "petsAllowed": true
+    }
+    </script>
+    <link rel="preload" as="image" href="assets/images/og-background-1280.webp" media="(max-width: 1023px)" type="image/webp">
+    <link rel="preload" as="image" href="assets/images/og-background-2560.webp" media="(min-width: 1024px)" type="image/webp">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/tailwindcss/2.2.19/tailwind.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* ── Color System ── */
+        /* Hex fallbacks for browsers without OKLCH support (Safari <15.4, Chrome <111, Samsung Internet <23) */
+        :root {
+            --navy-deep:    #0e1b34;
+            --navy:         #152742;
+            --navy-light:   #1e3356;
+            --orange:       #f59e0b;
+            --orange-hover: #ea8c0c;
+            --cream:        #f3efe8;
+            --white:        #fefefe;
+            --footer-bg:    #131820;
+            --text-primary: #131820;
+            --text-body:    #4a5568;
+            --text-muted:   #5f6b7a;
+            --coral:        #ffcc70;
+            /* Semantic tokens — context-aware contrast */
+            --text-on-dark-muted:  #a8c5d5;
+            --text-on-dark-subtle: #8fa3b8;
+            --text-on-dark-body:   #f5ebe0;
+            --accent-on-light:     #f59e0b;
+            --coral-on-light:      #fb923c;
+            --icon-on-navy:        #ffe0a8;
+            --accent-soft:         rgba(245, 158, 11, 0.16);
+            --accent-soft-coral:   rgba(255, 204, 112, 0.28);
+            --nav-text:            #3d4a5c;
+            --nav-hover-bg:        #f3efe8;
+            --nav-border:          #e5dfd6;
+            --footer-text:         #9aa8b8;
+            --border-warm:         #e5dfd6;
+            --border-navy:         #2a4568;
+        }
+
+        /* OKLCH overrides for modern browsers — perceptually uniform, tinted neutrals */
+        @supports (color: oklch(50% 0 0)) {
+            :root {
+                --navy-deep:    oklch(17% 0.063 250);
+                --navy:         oklch(22% 0.058 250);
+                --navy-light:   oklch(27% 0.054 250);
+                --orange:       oklch(75% 0.21 58);
+                --orange-hover: oklch(70% 0.20 58);
+                --cream:        oklch(95% 0.012 80);
+                --white:        oklch(99% 0.004 80);
+                --footer-bg:    oklch(16% 0.037 275);
+                --text-primary: oklch(16% 0.037 275);
+                --text-body:    oklch(40% 0.020 255);
+                --text-muted:   oklch(52% 0.014 255);
+                --coral:        oklch(86% 0.17 62);
+                --text-on-dark-muted:  oklch(84% 0.022 230);
+                --text-on-dark-subtle: oklch(72% 0.020 230);
+                --text-on-dark-body:   oklch(94% 0.030 85);
+                --accent-on-light:     oklch(72% 0.21 58);
+                --coral-on-light:      oklch(74% 0.20 58);
+                --icon-on-navy:        oklch(89% 0.12 65);
+                --accent-soft:         oklch(75% 0.21 58 / 0.16);
+                --accent-soft-coral:   oklch(86% 0.17 62 / 0.28);
+                --nav-text:            oklch(38% 0.022 255);
+                --nav-hover-bg:        oklch(95% 0.012 80);
+                --nav-border:          oklch(91% 0.010 80);
+                --footer-text:         oklch(72% 0.018 255);
+                --border-warm:         oklch(91% 0.010 80);
+                --border-navy:         oklch(34% 0.050 250);
+            }
+        }
+
+        /*
+         * Accent hierarchy
+         * Orange → actions (buttons, link hovers, focus, CTAs)
+         * Coral  → highlights (stats, icons, savings, stars, labels)
+         */
+
+        /* Utility classes */
+        .bg-campground-dark { background-color: var(--navy); }
+        .bg-campground-deep { background-color: var(--navy-deep); }
+        .bg-campground-light { background-color: var(--cream); }
+        .bg-campground-accent { background-color: var(--orange); }
+        .bg-campground-secondary { background-color: var(--coral); }
+        .bg-campground-muted { background-color: var(--text-muted); }
+        .icon-tile {
+            background-color: var(--navy-deep);
+        }
+        .icon-tile i {
+            color: var(--icon-on-navy);
+        }
+
+        .text-campground-dark { color: var(--text-primary); }
+        .text-campground-light { color: var(--cream); }
+        .text-campground-accent { color: var(--orange); }
+        .text-campground-secondary { color: var(--coral); }
+        .text-highlight { color: var(--coral); }
+        .text-highlight-readable { color: var(--coral-on-light); }
+        /* Icons on light surfaces (pricing cards, cottage list) */
+        .bg-white .text-highlight-readable,
+        .bg-campground-light .text-highlight-readable {
+            color: var(--accent-on-light);
+        }
+        .text-campground-muted { color: var(--text-muted); }
+        .text-on-dark-muted { color: var(--text-on-dark-muted); }
+        .text-on-dark-subtle { color: var(--text-on-dark-subtle); }
+        .text-accent-on-light { color: var(--accent-on-light); }
+        .text-nav { color: var(--nav-text); }
+        .text-footer-muted { color: var(--footer-text); }
+        .text-gray-dark { color: var(--text-body); }
+
+        .border-campground-accent { border-color: var(--orange); }
+        .border-campground-dark { border-color: var(--navy-deep); }
+        .border-nav { border-color: var(--nav-border); }
+        .border-warm { border-color: var(--border-warm); }
+
+        .bg-nav-hover { background-color: var(--nav-hover-bg); }
+        .bg-accent-soft { background-color: var(--accent-soft); }
+
+        .hover\:text-campground-accent:hover { color: var(--orange); }
+        .hover\:bg-nav-hover:hover { background-color: var(--nav-hover-bg); }
+        .hover\:text-white:hover { color: var(--white); }
+
+        /* ── Typography ── */
+        html { margin: 0; padding: 0; background-color: var(--cream); }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 18px; color: var(--text-body); }
+        h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }
+
+        /* ── Skip to Content (Accessibility) ── */
+        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--white); padding: 12px 24px; border-radius: 0 0 8px 8px; font-weight: 700; z-index: 100; transition: top 0.2s; }
+        .skip-link:focus { top: 0; }
+
+        /* ── Hero — copy on photo’s dark left field; RV + warm light stays open on right ── */
+        .hero-editorial {
+            position: relative;
+            isolation: isolate;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            min-height: 100dvh;
+            padding:
+                clamp(5.5rem, 12vh, 7rem)
+                clamp(1.25rem, 5vw, 4rem);
+            color: var(--white);
+        }
+        .hero-editorial__bg {
+            position: absolute;
+            inset: 0;
+            z-index: -2;
+            background-color: var(--navy-deep);
+            background-image: url('assets/images/og-background-1280.webp');
+            background-size: cover;
+            background-position: 78% 34%;
+            background-repeat: no-repeat;
+        }
+        /* Scrim: lighter wash so dusk photo + warm accents stay vivid */
+        .hero-editorial__scrim {
+            position: absolute;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                linear-gradient(128deg,
+                    rgba(14, 27, 52, 0.72) 0%,
+                    rgba(14, 27, 52, 0.48) 28%,
+                    rgba(14, 27, 52, 0.14) 48%,
+                    transparent 68%),
+                linear-gradient(to top,
+                    rgba(14, 27, 52, 0.42) 0%,
+                    transparent 42%);
+            background:
+                linear-gradient(128deg,
+                    oklch(17% 0.063 250 / 0.72) 0%,
+                    oklch(17% 0.063 250 / 0.48) 28%,
+                    oklch(17% 0.063 250 / 0.14) 48%,
+                    transparent 68%),
+                linear-gradient(to top,
+                    oklch(17% 0.063 250 / 0.42) 0%,
+                    transparent 42%);
+        }
+        .hero-editorial__layout {
+            width: 100%;
+            max-width: min(38rem, 46vw);
+        }
+        .hero-editorial__copy { text-align: left; }
+        .hero-editorial .text-highlight { color: var(--coral); }
+        .hero-editorial .text-hero-subtitle { color: var(--text-on-dark-body); }
+        .hero-editorial__subtitle {
+            max-width: 38ch;
+        }
+        .hero-editorial__actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 0.75rem;
+            margin-top: 0.25rem;
+        }
+        .hero-editorial__facts {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+            justify-content: flex-start;
+            gap: 0.35rem 0;
+            margin-top: clamp(1.25rem, 3vh, 1.75rem);
+            padding-top: 1rem;
+            border-top: 1px solid oklch(99% 0.004 80 / 0.16);
+            font-size: 0.8125rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: var(--text-on-dark-muted);
+            line-height: 1.5;
+        }
+        .hero-editorial__facts > span:not(:last-child)::after {
+            content: " · ";
+            font-weight: 400;
+            color: oklch(99% 0.004 80 / 0.35);
+        }
+        .hero-editorial__facts strong {
+            color: var(--coral);
+            font-weight: 800;
+        }
+        @media (min-width: 1024px) {
+            .hero-editorial__bg {
+                background-image: url('assets/images/og-background-2560.webp');
+                background-position: 84% 36%;
+            }
+            .hero-editorial__layout { max-width: min(40rem, 46vw); }
+        }
+        @media (max-width: 479px) {
+            .hero-editorial__actions { flex-direction: column; }
+            .hero-editorial__actions .btn-primary,
+            .hero-editorial__actions .btn-secondary { width: 100%; text-align: center; }
+        }
+        @media (max-width: 639px) {
+            .hero-editorial {
+                align-items: flex-end;
+                justify-content: flex-start;
+                padding-top: 5rem;
+                padding-bottom: clamp(1.5rem, 4vh, 2rem);
+            }
+            .hero-editorial__copy { text-align: left; }
+            .hero-editorial__title-break { display: none; }
+            .hero-editorial__subtitle { max-width: none; }
+            .hero-editorial__actions { justify-content: flex-start; }
+            .hero-editorial__facts {
+                justify-content: center;
+                text-align: center;
+            }
+            /* Shift photo right so warm RV light clears the lower-left copy */
+            .hero-editorial__bg { background-position: 84% 22%; }
+            /* Stronger fade only behind the bottom text band; upper photo stays open */
+            .hero-editorial__scrim {
+                background:
+                    linear-gradient(to top,
+                        oklch(17% 0.063 250 / 0.96) 0%,
+                        oklch(17% 0.063 250 / 0.82) 20%,
+                        oklch(17% 0.063 250 / 0.52) 45%,
+                        oklch(17% 0.063 250 / 0.12) 68%,
+                        transparent 86%);
+            }
+            .hero-editorial__copy h2 {
+                text-shadow:
+                    0 1px 2px oklch(17% 0.063 250 / 0.95),
+                    0 4px 20px oklch(17% 0.063 250 / 0.65);
+            }
+            .hero-editorial__copy p,
+            .hero-editorial__facts {
+                text-shadow: 0 1px 3px oklch(17% 0.063 250 / 0.9);
+            }
+            .hero-editorial .text-hero-subtitle {
+                color: oklch(99% 0.004 80 / 0.95);
+            }
+            .hero-editorial__layout { max-width: none; }
+        }
+
+        /* ── Buttons ── */
+        .btn-primary { display: inline-block; background-color: var(--orange); color: var(--white); border: 2px solid var(--orange); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
+        .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45); box-shadow: 0 4px 16px oklch(75% 0.21 58 / 0.45); }
+        .btn-secondary { display: inline-block; background-color: transparent; color: var(--white); border: 2px solid rgba(254, 254, 254, 0.4); border: 2px solid oklch(99% 0.004 80 / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
+        .btn-secondary:hover { background-color: var(--white); color: var(--navy-deep); border-color: var(--white); }
+
+        /* ── Cards ── */
+        .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12, 18, 44, 0.12); box-shadow: 0 12px 40px oklch(6% 0.02 250 / 0.12); }
+
+        /* ── Nav CTA ── */
+        .btn-nav { background-color: var(--orange); transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
+        .btn-nav:hover { background-color: var(--orange-hover); transform: translateY(-1px); }
+
+        .faq-intro {
+            text-wrap: pretty;
+        }
+        .faq-item { border-bottom: 1px solid var(--border-warm); }
+        .faq-question {
+            width: 100%;
+            text-align: left;
+            padding: 1.25rem 0;
+            background: none;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 1rem;
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-family: inherit;
+        }
+        .faq-question > span {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.45;
+            text-wrap: pretty;
+        }
+        .faq-question:hover { color: var(--orange); }
+        .faq-question:focus { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+        .faq-chevron {
+            transition: transform 0.3s ease;
+            color: var(--orange);
+            font-size: 0.875rem;
+            flex-shrink: 0;
+            margin-top: 0.2rem;
+        }
+        .faq-answer { display: grid; grid-template-rows: 0fr; overflow: hidden; transition: grid-template-rows 0.3s ease; }
+        .faq-answer-inner { min-height: 0; padding-bottom: 0; color: var(--text-body); line-height: 1.7; transition: padding-bottom 0.3s ease; }
+        .faq-item.active .faq-chevron { transform: rotate(180deg); }
+        .faq-item.active .faq-answer { grid-template-rows: 1fr; }
+        .faq-item.active .faq-answer-inner { padding-bottom: 1.25rem; }
+
+        /* ── Attraction cards image zoom ── */
+        .attraction-card .attraction-img { transition: transform 0.4s ease; }
+        .attraction-card:hover .attraction-img { transform: scale(1.05); }
+
+        .nav-logo-desktop {
+            width: 4.5rem;
+            height: 4.5rem;
+        }
+        @media (max-width: 1023px) {
+            .mobile-navbar { padding-bottom: 0; overflow: visible; }
+            .mobile-navbar::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 25%); width: 103px; height: 103px; background-color: var(--white); border-radius: 50%; z-index: 5; }
+            .mobile-logo-container { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 25%); z-index: 10; display: flex; align-items: center; justify-content: center; width: 103px; height: 103px; }
+            .mobile-logo-container img { max-width: 90px; max-height: 90px; width: auto; height: auto; }
+        }
+
+        /* ── Stats bar mobile ── */
+        @media (max-width: 639px) {
+            .stats-bar { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
+            .faq-question {
+                font-size: clamp(0.9375rem, 4.1vw, 1.0625rem);
+                padding: 1rem 0;
+            }
+        }
+
+        /* ── Reduced Motion ── */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+        }
+
+        /* ── Utility classes (extracted from inline styles) ── */
+        .text-hero-subtitle { color: var(--text-on-dark-muted); }
+        .text-white-70 { color: var(--text-on-dark-subtle); }
+        .stats-bar-border { border-top: 1px solid oklch(99% 0.004 80 / 0.15); border-top: 1px solid rgba(254, 254, 254, 0.15); }
+        .inset-panel { background-color: var(--navy-light); border: 1px solid var(--border-navy); }
+        .min-h-400 { min-height: 400px; }
+        .border-top-subtle { border-top: 1px solid rgba(254, 254, 254, 0.08); border-top: 1px solid oklch(99% 0.004 80 / 0.08); }
+        .bg-footer { background-color: var(--footer-bg); }
+        .pricing-featured { box-shadow: 0 0 0 3px var(--orange), 0 12px 40px rgba(12, 18, 44, 0.15); box-shadow: 0 0 0 3px var(--orange), 0 12px 40px oklch(6% 0.02 250 / 0.15); }
+        .pricing-includes { background-color: var(--navy-light); border: 1px solid var(--border-navy); border-radius: 0.75rem; padding: 1.5rem 1.25rem; }
+        .pricing-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22); box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.22); }
+        .pricing-card-body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.25rem, 4vw, 2rem); }
+        .pricing-card-footer { margin-top: auto; }
+        .pricing-card-badge { text-align: center; padding: 0.5rem 0; min-height: 2rem; display: flex; align-items: center; justify-content: center; }
+        .pricing-card-badge--empty { visibility: hidden; }
+        .pricing-card-badge--travel { background-color: var(--accent-soft-coral); }
+        .pricing-card-badge--travel span { color: var(--coral-on-light); }
+        .pricing-card-badge--unavailable { background-color: var(--text-muted); }
+        .pricing-card-badge--unavailable span { color: var(--white); }
+        .pricing-card--unavailable {
+            opacity: 0.82;
+            box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.12);
+        }
+        .pricing-card--unavailable .pricing-card-header { border-color: var(--text-muted); }
+        .pricing-card--unavailable .pricing-price,
+        .pricing-card--unavailable .pricing-effective { color: var(--text-muted); }
+        .pricing-cta--disabled {
+            display: block;
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            font-size: 0.8125rem;
+            line-height: 1.35;
+            text-align: center;
+            color: var(--white);
+            background-color: var(--text-muted);
+            cursor: not-allowed;
+            user-select: none;
+        }
+        .pricing-card-notes { text-align: left; }
+        .pricing-effective { color: var(--coral-on-light); font-weight: 700; font-size: clamp(0.8125rem, 2.5vw, 0.9375rem); }
+        .pricing-savings { display: inline-block; background-color: var(--accent-soft-coral); color: var(--coral-on-light); font-size: clamp(0.6875rem, 2vw, 0.75rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; border-radius: 9999px; margin-top: 0.5rem; max-width: 100%; text-align: center; line-height: 1.35; text-wrap: balance; }
+        .pricing-lead { font-size: clamp(1rem, 2.5vw, 1.125rem); text-wrap: balance; }
+        .pricing-includes-list {
+            display: grid;
+            grid-template-columns: max-content;
+            justify-content: center;
+            width: 100%;
+            gap: 0.625rem;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+        .pricing-includes-list li { min-width: 0; line-height: 1.4; }
+        .pricing-price-wrap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.125rem 0.375rem; }
+        .pricing-price { font-size: clamp(2.25rem, 8vw, 3rem); font-weight: 800; line-height: 1; color: var(--text-primary); }
+        .pricing-monthly-from {
+            font-size: clamp(0.75rem, 2vw, 0.8125rem);
+            font-weight: 700;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-body);
+            margin-bottom: 0.25rem;
+        }
+        .pricing-monthly-tiers {
+            margin-top: 1rem;
+            border-top: 1px solid var(--border-warm);
+            padding-top: 0.875rem;
+            text-align: left;
+        }
+        .pricing-monthly-tier {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.375rem 0;
+            font-size: 0.9375rem;
+            color: var(--text-body);
+            line-height: 1.4;
+        }
+        .pricing-monthly-tier + .pricing-monthly-tier {
+            border-top: 1px solid var(--border-warm);
+        }
+        .pricing-monthly-tier__label { font-weight: 600; color: var(--text-primary); }
+        .pricing-monthly-tier__price { font-weight: 800; color: var(--text-primary); white-space: nowrap; }
+        .pricing-price-unit { font-size: clamp(1rem, 3vw, 1.125rem); color: var(--text-body); }
+        .pricing-card-header { padding: 1rem 1.25rem; }
+        .pricing-card-badge span { font-size: clamp(0.625rem, 2.2vw, 0.75rem); line-height: 1.3; padding: 0 0.75rem; text-wrap: balance; }
+        .pricing-cta { padding: 0.75rem 1rem; font-size: 0.8125rem; letter-spacing: 0.04em; line-height: 1.35; white-space: normal; }
+        .pricing-disclaimer { font-size: clamp(0.8125rem, 2vw, 0.875rem); text-wrap: balance; padding-inline: 0.5rem; color: var(--text-on-dark-muted); }
+        .pricing-disclaimer a { color: var(--orange); font-weight: 600; }
+        .pricing-disclaimer a:hover { color: var(--orange-hover); }
+        .badge-distance { display: inline-flex; align-items: center; color: var(--coral-on-light); background-color: var(--accent-soft-coral); font-size: 0.875rem; font-weight: 600; padding: 0.375rem 0.875rem; border-radius: 9999px; }
+        .section-dark { background-color: var(--navy); }
+        .section-dark h2 { color: var(--white); }
+        .link-on-dark { color: var(--text-on-dark-muted); text-decoration: none; transition: color 0.3s ease; }
+        .link-on-dark:hover { color: var(--orange); }
+        .pricing-grid { display: grid; gap: 1.5rem; max-width: 64rem; margin-inline: auto; align-items: stretch; }
+        @media (min-width: 640px) {
+            .pricing-includes { padding: 1.5rem 1.75rem; }
+            .pricing-includes-list {
+                grid-template-columns: repeat(2, max-content);
+                gap: 0.75rem 1.75rem;
+            }
+            .pricing-includes-list li:last-child {
+                grid-column: 1 / -1;
+                justify-self: center;
+            }
+            .pricing-grid { gap: 2rem; }
+        }
+        @media (min-width: 1024px) {
+            .pricing-includes-list {
+                grid-template-columns: repeat(3, max-content);
+            }
+            .pricing-includes-list li:last-child {
+                grid-column: auto;
+                justify-self: auto;
+            }
+            .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            .pricing-cta { font-size: 0.875rem; padding: 0.875rem 1.25rem; }
+        }
+        @media (min-width: 1024px) and (max-width: 1279px) {
+            .pricing-cta--long { font-size: 0.6875rem; padding: 0.75rem 0.625rem; letter-spacing: 0.03em; }
+            .pricing-card-notes { font-size: 0.8125rem; }
+        }
+        @media (min-width: 1280px) {
+            .pricing-cta--long { font-size: 0.8125rem; }
+        }
+        section[id] { scroll-margin-top: 5.5rem; }
+        /* ── Focus states ── */
+        a:focus, button:focus { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+        a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+    </style>
+    <!-- FAQ accessible without JavaScript -->
+    <noscript>
+    <style>
+        .faq-answer { grid-template-rows: 1fr; }
+        .faq-answer-inner { padding-bottom: 1.25rem; }
+        .faq-chevron { display: none; }
+    </style>
+    </noscript>
+</head>
+<body class="bg-campground-light pt-20">
+    <!-- Skip to Content -->
+    <a href="#about" class="skip-link">Skip to content</a>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Navigation                              -->
+    <!-- ════════════════════════════════════════ -->
+    <nav class="bg-white shadow-lg fixed w-full z-50 top-0 mobile-navbar lg:pb-0" role="navigation" aria-label="Main navigation">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="relative flex items-center justify-between h-20">
+                <!-- Logo and Brand (Desktop) -->
+                <div class="hidden lg:flex items-center">
+                    <a href="#" class="flex items-center space-x-3">
+                        <img src="assets/images/smith-loop-rv-park-logo.svg" alt="Smith Loop RV Park Logo" class="nav-logo-desktop" width="72" height="72">
+                        <div>
+                            <h1 class="text-xl lg:text-2xl font-bold text-campground-dark">Smith Loop RV Park</h1>
+                            <p class="text-xs text-highlight-readable font-semibold uppercase tracking-wider">Your Home Away From Home</p>
+                        </div>
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden lg:flex items-center space-x-5 xl:space-x-7">
+                    <a href="#about" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">About</a>
+                    <a href="#amenities" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Amenities</a>
+                    <a href="#pricing" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Rates</a>
+                    <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
+                    <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
+                    <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
+                    <a href="tel:501-732-9535" class="btn-nav text-white px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg">
+                        Call to Book
+                    </a>
+                </div>
+
+                <!-- Mobile menu button -->
+                <div class="absolute right-0 flex items-center lg:hidden">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-nav hover:text-campground-accent hover:bg-nav-hover transition duration-300" aria-expanded="false" aria-controls="mobileMenu">
+                        <span class="sr-only">Open main menu</span>
+                        <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Logo (Dips below navbar) -->
+            <div class="mobile-logo-container lg:hidden">
+                <a href="#" class="flex items-center justify-center">
+                    <img src="assets/images/smith-loop-rv-park-logo.svg" alt="Smith Loop RV Park Logo" class="h-20 w-20" width="80" height="80">
+                </a>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-nav">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">About</a>
+                <a href="#amenities" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Amenities</a>
+                <a href="#pricing" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Rates</a>
+                <a href="#rental" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
+                <a href="#attractions" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
+                <a href="#contact" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Contact</a>
+                <a href="tel:501-732-9535" class="bg-campground-accent hover:opacity-90 text-white block px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wider text-center transition duration-300 mt-4">
+                    Call to Book
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+    <h1 class="sr-only">Smith Loop RV Park</h1>
+    <!-- ════════════════════════════════════════ -->
+    <!-- Hero Section                            -->
+    <!-- ════════════════════════════════════════ -->
+    <section class="hero-editorial" aria-label="Welcome to Smith Loop RV Park">
+        <div class="hero-editorial__bg" aria-hidden="true"></div>
+        <div class="hero-editorial__scrim" aria-hidden="true"></div>
+        <div class="hero-editorial__layout">
+            <div class="hero-editorial__copy">
+                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-white leading-tight">Welcome to <span class="text-highlight">Smith Loop</span><br class="hero-editorial__title-break"> RV Park</h2>
+                <p class="text-highlight text-sm font-bold uppercase tracking-widest mb-4">Malvern, Arkansas</p>
+                <p class="hero-editorial__subtitle text-base md:text-lg mb-6 font-light leading-relaxed text-hero-subtitle">Full-service RV park in the Ouachita region. Nightly, weekly, and monthly sites with complete hookups.</p>
+                <div class="hero-editorial__actions">
+                    <a href="tel:501-732-9535" class="btn-primary">Call to Reserve</a>
+                    <a href="#pricing" class="btn-secondary">View Rates</a>
+                </div>
+                <p class="hero-editorial__facts" aria-label="Park highlights">
+                    <span><strong>24</strong> full-hookup sites</span>
+                    <span>from <strong>$525</strong> / month</span>
+                    <span><strong>24/7</strong> access</span>
+                    <span>pet friendly</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- About Section                           -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="about" class="py-20 bg-campground-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">About Our Park</h2>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Located in the heart of Arkansas, Smith Loop RV Park provides a peaceful retreat for travelers and long-term guests alike. Our friendly atmosphere makes us the perfect choice for your next adventure, whether you're passing through or putting down roots.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="text-center">
+                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-campground text-highlight-readable text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Full Hookups</h3>
+                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-wifi text-highlight-readable text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Free WiFi</h3>
+                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
+                </div>
+
+                <div class="text-center">
+                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-tree text-highlight-readable text-2xl" aria-hidden="true"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Natural Setting</h3>
+                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Mature trees, open skies, and the quiet pace that brought you to Arkansas in the first place.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Amenities Section                       -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="amenities" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Park Amenities</h2>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need. Nothing you don't.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+                <div class="flex items-start gap-5">
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-plug text-highlight-readable text-lg" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">30/50 Amp Service</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Full electrical hookups for all RV sizes</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-5">
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-car text-highlight-readable text-lg" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">Ample Parking</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Space for your tow vehicle, trailer, and gear</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-5">
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-paw text-highlight-readable text-lg" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">Pet Friendly</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Well-behaved pets welcome throughout the park</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-5">
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <i class="fas fa-clock text-highlight-readable text-lg" aria-hidden="true"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">24/7 Access</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Arrive and depart on your own schedule</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Testimonials (Google Reviews)           -->
+    <!-- Update process:
+         1) Featurable widget ID lives in FEATURABLE_WIDGET_ID in the script block
+         2) Section auto-renders from Featurable API when available
+         3) If fetch fails, fallback cards below remain visible
+    -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="testimonials" class="py-24 bg-campground-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">What Our Guests Say</h2>
+            </div>
+
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
+                    <div class="text-highlight-readable text-lg mb-4">
+                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-dark leading-relaxed mb-6 italic">"Clean, well-maintained park with friendly owners. Full hookups worked perfectly and the location is great for exploring Hot Springs. We'll definitely be back!"</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">SM</div>
+                        <div>
+                            <p class="font-bold text-campground-dark text-sm">Sarah M.</p>
+                            <p class="text-gray-dark text-xs">Weekend Traveler</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
+                    <div class="text-highlight-readable text-lg mb-4">
+                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-dark leading-relaxed mb-6 italic">"We've been staying monthly for six months now and love it. Quiet, affordable, and feels like home. The owners really care about keeping the park in great shape."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">JL</div>
+                        <div>
+                            <p class="font-bold text-campground-dark text-sm">James & Linda R.</p>
+                            <p class="text-gray-dark text-xs">Monthly Guests</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
+                    <div class="text-highlight-readable text-lg mb-4">
+                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
+                    </div>
+                    <p class="text-gray-dark leading-relaxed mb-6 italic">"Perfect stopover on our road trip through Arkansas. Easy access, pet friendly, and the price is right. The kids loved being so close to the river."</p>
+                    <div class="flex items-center">
+                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">MF</div>
+                        <div>
+                            <p class="font-bold text-campground-dark text-sm">The Martinez Family</p>
+                            <p class="text-gray-dark text-xs">Nightly Stay</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="testimonials-cta" class="text-center mt-10"></div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Pricing Section                         -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="pricing" class="section-dark py-12 sm:py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6">
+            <div class="text-center mb-8 sm:mb-10">
+                <h2 class="text-3xl md:text-5xl mb-4">RV Site Rates</h2>
+                <p class="pricing-lead text-on-dark-muted max-w-2xl mx-auto leading-relaxed">Stay a night or a season — 24 full-hookup back-in sites with better rates the longer you stay.</p>
+            </div>
+
+            <div class="pricing-includes max-w-3xl mx-auto mb-8 sm:mb-12">
+                <p class="text-center text-white font-bold text-sm uppercase tracking-widest mb-4 sm:mb-5">Every Site Includes</p>
+                <ul class="pricing-includes-list text-sm text-on-dark-muted">
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        Full Hookups
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        30/50 Amp
+                    </li>
+                    <li class="flex items-center">
+                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        WiFi Included
+                    </li>
+                </ul>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- Monthly — Best Value (shown first on mobile) -->
+                <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card pricing-featured">
+                    <div class="pricing-card-badge bg-campground-accent text-white">
+                        <span class="font-bold uppercase tracking-widest">Best Value</span>
+                    </div>
+                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                        <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Monthly</h3>
+                    </div>
+                    <div class="pricing-card-body text-center">
+                        <div class="mb-5 sm:mb-6">
+                            <p class="pricing-monthly-from">Starting at</p>
+                            <div class="pricing-price-wrap">
+                                <span class="pricing-price">$525</span>
+                                <span class="pricing-price-unit">/month</span>
+                            </div>
+                            <p class="pricing-effective mt-2">~$18/night</p>
+                            <span class="pricing-savings">Save ~50% vs weekly</span>
+                            <div class="pricing-monthly-tiers" aria-label="Monthly rates by A/C">
+                                <div class="pricing-monthly-tier">
+                                    <span class="pricing-monthly-tier__label">Single A/C</span>
+                                    <span class="pricing-monthly-tier__price">$525/mo</span>
+                                </div>
+                                <div class="pricing-monthly-tier">
+                                    <span class="pricing-monthly-tier__label">2 A/Cs</span>
+                                    <span class="pricing-monthly-tier__price">$550/mo</span>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Electric included
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-calendar-check text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Ideal for extended stays &amp; seasonal guests
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-info-circle text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Subject to availability
+                            </li>
+                        </ul>
+                        <div class="pricing-card-footer">
+                            <a href="tel:501-732-9535" class="btn-primary pricing-cta pricing-cta--long block w-full">Call To Reserve</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nightly -->
+                <div class="order-2 lg:order-1 bg-white rounded-xl overflow-hidden pricing-card pricing-card--unavailable" aria-disabled="true">
+                    <div class="pricing-card-badge pricing-card-badge--unavailable">
+                        <span class="font-bold uppercase tracking-widest">Currently Unavailable</span>
+                    </div>
+                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                        <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Nightly</h3>
+                    </div>
+                    <div class="pricing-card-body text-center">
+                        <div class="mb-5 sm:mb-6">
+                            <div class="pricing-price-wrap">
+                                <span class="pricing-price">$60</span>
+                                <span class="pricing-price-unit">/night</span>
+                            </div>
+                            <p class="pricing-effective mt-2">$60/night</p>
+                        </div>
+                        <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Electric included
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-moon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Perfect for short visits &amp; weekend getaways
+                            </li>
+                        </ul>
+                        <div class="pricing-card-footer">
+                            <span class="pricing-cta--disabled" role="status">Currently Unavailable</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Weekly -->
+                <div class="order-3 lg:order-2 bg-white rounded-xl overflow-hidden card-lift pricing-card">
+                    <div class="pricing-card-badge pricing-card-badge--travel">
+                        <span class="font-bold uppercase tracking-widest">Popular for Travel</span>
+                    </div>
+                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                        <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Weekly</h3>
+                    </div>
+                    <div class="pricing-card-body text-center">
+                        <div class="mb-5 sm:mb-6">
+                            <div class="pricing-price-wrap">
+                                <span class="pricing-price">$250</span>
+                                <span class="pricing-price-unit">/week</span>
+                            </div>
+                            <p class="pricing-effective mt-2">~$36/night</p>
+                            <span class="pricing-savings">Save ~40% vs nightly</span>
+                        </div>
+                        <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
+                            <li class="flex items-start">
+                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Electric included
+                            </li>
+                            <li class="flex items-start">
+                                <i class="fas fa-route text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                Great for road trips &amp; week-long stays
+                            </li>
+                        </ul>
+                        <div class="pricing-card-footer">
+                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call to Reserve</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <p class="pricing-disclaimer text-center mt-6 sm:mt-8 max-w-xl mx-auto leading-relaxed">
+                Monthly rates include electric. Weekly rates include electric. Nightly sites are currently unavailable.
+                <a href="#faq" class="hover:underline">Learn more in our FAQ</a>.
+            </p>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Cottage Rental Section                  -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="rental" class="py-20 bg-campground-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Cottage Rental Available</h2>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Sleeps 4. Full kitchen. Private bathroom. No booking fees.</p>
+            </div>
+
+            <div class="max-w-4xl mx-auto">
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden card-lift">
+                    <div class="md:flex">
+                        <div class="md:w-1/2 p-8 md:p-10">
+                            <h3 class="text-2xl md:text-3xl font-bold text-campground-dark mb-6">Comfortable Cottage</h3>
+                            <div class="space-y-4 mb-6">
+                                <div class="flex items-center">
+                                    <i class="fas fa-bed text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <span class="text-gray-dark">Sleeps up to 4 guests</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-utensils text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <span class="text-gray-dark">Full kitchen with appliances</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-shower text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <span class="text-gray-dark">Private bathroom</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-tv text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <span class="text-gray-dark">Entertainment system</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-wifi text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <span class="text-gray-dark">Free WiFi included</span>
+                                </div>
+                            </div>
+                            <p class="text-gray-dark mb-8 leading-relaxed text-sm">Perfect for families, couples, or solo travelers looking for a unique camping experience. Our cottage comes fully equipped with everything you need for a comfortable stay.</p>
+                            <a href="tel:501-732-9535" class="btn-primary inline-block">
+                                <i class="fas fa-phone mr-2" aria-hidden="true"></i>Call to Book
+                            </a>
+                        </div>
+                        <div class="md:w-1/2 relative min-h-400">
+                            <img src="assets/images/cottage-1.webp" alt="Smith Loop RV Park cottage rental" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                            <div class="absolute top-4 right-4 bg-campground-accent text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                                <i class="fas fa-home mr-1" aria-hidden="true"></i>Cottage Rental
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- FAQ Section (NEW)                       -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="faq" class="py-16 bg-white">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Frequently Asked Questions</h2>
+                <p class="faq-intro text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need to know before your&nbsp;stay</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto">
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1">
+                        <span>What hookups are available at each site?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+                        <div class="faq-answer-inner">Every site includes full hookups with water, sewer, and 30/50 amp electrical service.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2">
+                        <span>Is the park pet friendly?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+                        <div class="faq-answer-inner">Yes! We welcome well-behaved pets. Please keep dogs on a leash in common areas and clean up after them.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3">
+                        <span>What are your check-in and check-out times?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+                        <div class="faq-answer-inner">Check-in is at 1:00 PM and check-out is at 11:00 AM. Please contact us if you need to arrange a different time.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4">
+                        <span>Is electricity included in the monthly rate?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+                        <div class="faq-answer-inner">Yes. Monthly rates are $525/month for a single A/C and $550/month for 2 A/Cs, with electric included. Weekly rates include electric. Nightly sites are currently unavailable.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-5">
+                        <span>Do you have laundry facilities?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+                        <div class="faq-answer-inner">Please contact us for current laundry facility availability.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-6">
+                        <span>How far is the park from Hot Springs?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+                        <div class="faq-answer-inner">Hot Springs National Park is approximately 25 miles from Smith Loop RV Park, about a 30-minute drive.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-7" aria-expanded="false" aria-controls="faq-7">
+                        <span>Can I have visitors at my site?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-7" role="region" aria-labelledby="faq-btn-7">
+                        <div class="faq-answer-inner">Guests are welcome to have visitors during the day. Please check with the office regarding overnight visitor policies.</div>
+                    </div>
+                </div>
+
+                <div class="faq-item" data-faq>
+                    <button class="faq-question" id="faq-btn-8" aria-expanded="false" aria-controls="faq-8">
+                        <span>What is your cancellation policy?</span>
+                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                    </button>
+                    <div class="faq-answer" id="faq-8" role="region" aria-labelledby="faq-btn-8">
+                        <div class="faq-answer-inner">Please contact us at (501) 732-9535 to discuss cancellations or changes to your reservation.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Nearby Attractions Section              -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="attractions" class="py-20 bg-campground-light">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Nearby Attractions</h2>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Hot Springs, Lake Catherine, and the Ouachita River are all within 25 miles.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                    <div class="h-56 overflow-hidden">
+                        <img src="assets/images/hot-springs-national-park.webp" alt="Hot Springs National Park" class="w-full h-full object-cover attraction-img" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-campground-dark mb-2">Hot Springs National Park</h3>
+                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Experience America's oldest national park, featuring thermal hot springs, historic bathhouses, and scenic mountain trails.</p>
+                        <span class="badge-distance">
+                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>25 miles away
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                    <div class="h-56 overflow-hidden">
+                        <img src="assets/images/lakecatherine_f.webp" alt="Lake Catherine State Park" class="w-full h-full object-cover attraction-img" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-campground-dark mb-2">Lake Catherine State Park</h3>
+                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Discover swimming and hiking at this beautiful state park featuring waterfalls, lake activities, and nature trails.</p>
+                        <span class="badge-distance">
+                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>15 miles away
+                        </span>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                    <div class="h-56 overflow-hidden">
+                        <img src="assets/images/ouachita-river.webp" alt="Ouachita River" class="w-full h-full object-cover attraction-img" loading="lazy">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-campground-dark mb-2">Ouachita River</h3>
+                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Enjoy fishing, kayaking, and canoeing on one of Arkansas's most scenic rivers, perfect for outdoor enthusiasts.</p>
+                        <span class="badge-distance">
+                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>5 miles away
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Contact Section                         -->
+    <!-- ════════════════════════════════════════ -->
+    <section id="contact" class="section-dark py-20">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-5xl mb-4">Contact Us</h2>
+                <p class="text-on-dark-muted text-lg leading-relaxed">Ready to book your stay or have questions? Get in touch with us today!</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-12">
+                <div class="text-white">
+                    <h3 class="text-2xl md:text-3xl font-bold mb-8">Get In Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-start">
+                            <i class="fas fa-map-marker-alt text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
+                            <div class="ml-4">
+                                <p class="font-bold text-lg mb-1">Address</p>
+                                <p class="text-on-dark-muted leading-relaxed">1025 Smith Loop<br>Malvern, Arkansas 72104</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fas fa-phone text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
+                            <div class="ml-4">
+                                <p class="font-bold text-lg mb-1">Phone</p>
+                                <a href="tel:501-732-9535" class="link-on-dark">(501) 732-9535</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fas fa-globe text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
+                            <div class="ml-4">
+                                <p class="font-bold text-lg mb-1">Website</p>
+                                <a href="http://www.smithlooprvpark.com" class="link-on-dark">www.smithlooprvpark.com</a>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start">
+                            <i class="fab fa-facebook text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
+                            <div class="ml-4">
+                                <p class="font-bold text-lg mb-1">Follow Us</p>
+                                <a href="https://www.facebook.com/profile.php?id=61573804288960" target="_blank" rel="noopener noreferrer" class="link-on-dark">Facebook Page</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Office Hours (moved from right column) -->
+                    <div class="mt-8 p-6 rounded-xl inset-panel">
+                        <h4 class="font-bold text-lg mb-3 text-highlight">Office Hours & Info</h4>
+                        <div class="space-y-2 text-on-dark-muted text-sm">
+                            <p><strong class="text-white">Office:</strong> Monday - Sunday, 8:00 AM - 6:00 PM</p>
+                            <p><strong class="text-white">Check-in:</strong> 1:00 PM</p>
+                            <p><strong class="text-white">Check-out:</strong> 11:00 AM</p>
+                            <p><strong class="text-white">Park Access:</strong> 24/7</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Google Maps -->
+                <div>
+                    <div class="rounded-xl overflow-hidden shadow-lg h-full min-h-400">
+                        <iframe
+                            src="https://www.google.com/maps?q=1025+Smith+Loop,+Malvern,+AR+72104&output=embed"
+                            width="100%"
+                            height="100%"
+                            class="min-h-400" style="border:0;"
+                            allowfullscreen=""
+                            loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"
+                            title="Smith Loop RV Park location">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ════════════════════════════════════════ -->
+    <!-- Footer                                  -->
+    <!-- ════════════════════════════════════════ -->
+    <footer class="text-footer-muted bg-footer">
+        <div class="max-w-7xl mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Brand -->
+                <div>
+                    <img src="assets/images/smith-loop-rv-park-logo-round.svg" alt="Smith Loop RV Park" class="h-20 w-20 mb-4" width="80" height="80">
+                    <p class="text-sm text-footer-muted mb-4">Your Home Away From Home in Malvern, Arkansas</p>
+                    <div class="flex space-x-4">
+                        <a href="https://www.facebook.com/profile.php?id=61573804288960" target="_blank" rel="noopener noreferrer" class="text-footer-muted hover:text-campground-accent transition" aria-label="Smith Loop RV Park on Facebook">
+                            <i class="fab fa-facebook text-xl" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Quick Links</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#about" class="hover:text-campground-accent transition">About</a></li>
+                        <li><a href="#amenities" class="hover:text-campground-accent transition">Amenities</a></li>
+                        <li><a href="#pricing" class="hover:text-campground-accent transition">Rates</a></li>
+                        <li><a href="#rental" class="hover:text-campground-accent transition">Cottage Rental</a></li>
+                        <li><a href="#attractions" class="hover:text-campground-accent transition">Nearby Attractions</a></li>
+                        <li><a href="#faq" class="hover:text-campground-accent transition">FAQ</a></li>
+                        <li><a href="#contact" class="hover:text-campground-accent transition">Contact</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Contact</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>1025 Smith Loop</li>
+                        <li>Malvern, AR 72104</li>
+                        <li><a href="tel:501-732-9535" class="hover:text-campground-accent transition">(501) 732-9535</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours -->
+                <div>
+                    <h3 class="text-white font-semibold mb-4">Hours</h3>
+                    <ul class="space-y-2 text-sm">
+                        <li>Office: 8AM - 6PM Daily</li>
+                        <li>Check-in: 1:00 PM</li>
+                        <li>Check-out: 11:00 AM</li>
+                        <li>Park Access: 24/7</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="border-top-subtle">
+            <div class="max-w-7xl mx-auto px-4 py-6">
+                <p class="text-sm text-center md:text-left">&copy; <span id="copyright-year"></span> Smith Loop RV Park. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const FEATURABLE_WIDGET_ID = '4491e897-6600-4bb5-bc7d-6ada9f81d8a1';
+        const REVIEWS_TO_SHOW = 3;
+        const MIN_STARS = 5;
+        const MIN_COMMENT_LENGTH = 40;
+
+        function escapeHtml(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        function toShortName(displayName) {
+            const parts = String(displayName || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return 'Guest';
+            if (parts.length === 1) return parts[0];
+            return `${parts[0]} ${parts[parts.length - 1][0]}.`;
+        }
+
+        function toInitials(displayName) {
+            const parts = String(displayName || '').trim().split(/\s+/).filter(Boolean);
+            if (parts.length === 0) return 'G';
+            if (parts.length === 1) return parts[0][0].toUpperCase();
+            return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
+        }
+
+        function relativeDate(isoDate) {
+            const then = new Date(isoDate);
+            if (Number.isNaN(then.getTime())) return 'recently';
+            const deltaMs = Date.now() - then.getTime();
+            const dayMs = 24 * 60 * 60 * 1000;
+            const days = Math.max(1, Math.floor(deltaMs / dayMs));
+            if (days < 7) return `${days} day${days === 1 ? '' : 's'} ago`;
+            const weeks = Math.floor(days / 7);
+            if (weeks < 5) return `${weeks} week${weeks === 1 ? '' : 's'} ago`;
+            const months = Math.floor(days / 30);
+            if (months < 12) return `${months} month${months === 1 ? '' : 's'} ago`;
+            const years = Math.floor(days / 365);
+            return `${years} year${years === 1 ? '' : 's'} ago`;
+        }
+
+        function truncateText(text, maxChars) {
+            const clean = String(text || '').trim();
+            if (clean.length <= maxChars) return clean;
+            return `${clean.slice(0, maxChars).trimEnd()}...`;
+        }
+
+        function starsMarkup(starRating) {
+            const stars = Math.max(0, Math.min(5, Math.round(Number(starRating) || 0)));
+            let html = '';
+            for (let i = 0; i < 5; i += 1) {
+                html += i < stars ? '<i class="fas fa-star" aria-hidden="true"></i>' : '<i class="far fa-star" aria-hidden="true"></i>';
+            }
+            return html;
+        }
+
+        function buildReadReviewsUrl(profileUrl) {
+            if (!profileUrl) return '';
+            try {
+                const parsed = new URL(profileUrl);
+                const placeId = parsed.searchParams.get('placeid');
+                if (placeId) return `https://search.google.com/local/reviews?placeid=${encodeURIComponent(placeId)}`;
+            } catch (error) {
+                return profileUrl;
+            }
+            return profileUrl;
+        }
+
+        function renderTestimonials(reviews) {
+            const grid = document.getElementById('testimonials-grid');
+            if (!grid) return;
+
+            const cards = reviews.map((review) => {
+                const displayName = toShortName(review?.reviewer?.displayName);
+                const initials = toInitials(review?.reviewer?.displayName);
+                const profilePhotoUrl = review?.reviewer?.profilePhotoUrl;
+                const comment = truncateText(review?.comment, 220);
+                const subtitle = relativeDate(review?.createTime);
+
+                const avatarMarkup = profilePhotoUrl
+                    ? `<img src="${escapeHtml(profilePhotoUrl)}" alt="${escapeHtml(displayName)} profile photo" class="w-10 h-10 rounded-full object-cover mr-3" loading="lazy">`
+                    : `<div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">${escapeHtml(initials)}</div>`;
+
+                return `
+                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
+                    <div class="text-highlight-readable text-lg mb-4">
+                        ${starsMarkup(review?.starRating)}
+                    </div>
+                    <p class="text-gray-dark leading-relaxed mb-6 italic">"${escapeHtml(comment)}"</p>
+                    <div class="flex items-center">
+                        ${avatarMarkup}
+                        <div>
+                            <p class="font-bold text-campground-dark text-sm">${escapeHtml(displayName)}</p>
+                            <p class="text-gray-dark text-xs">${escapeHtml(subtitle)}</p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+
+            grid.innerHTML = cards;
+        }
+
+        function renderReviewsCta(profileUrl) {
+            const target = document.getElementById('testimonials-cta');
+            if (!target) return;
+            const readReviewsUrl = buildReadReviewsUrl(profileUrl);
+            if (!readReviewsUrl) return;
+            target.innerHTML = `
+                <a href="${escapeHtml(readReviewsUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    Read all reviews on Google
+                </a>`;
+        }
+
+        function injectAggregateRatingSchema(averageRating, totalReviewCount) {
+            const ratingValue = Number(averageRating);
+            const reviewCount = Number(totalReviewCount);
+            if (!Number.isFinite(ratingValue) || !Number.isFinite(reviewCount)) return;
+
+            const existing = document.getElementById('dynamic-aggregate-rating');
+            if (existing) existing.remove();
+
+            const script = document.createElement('script');
+            script.id = 'dynamic-aggregate-rating';
+            script.type = 'application/ld+json';
+            script.textContent = JSON.stringify({
+                '@context': 'https://schema.org',
+                '@type': 'RVPark',
+                name: 'Smith Loop RV Park',
+                aggregateRating: {
+                    '@type': 'AggregateRating',
+                    ratingValue: ratingValue.toFixed(1),
+                    reviewCount: String(reviewCount),
+                    bestRating: '5',
+                    worstRating: '1'
+                }
+            });
+            document.head.appendChild(script);
+        }
+
+        async function loadGoogleReviews() {
+            if (!FEATURABLE_WIDGET_ID || FEATURABLE_WIDGET_ID.startsWith('PASTE_')) return;
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 5000);
+
+            try {
+                const response = await fetch(`https://featurable.com/api/v1/widgets/${FEATURABLE_WIDGET_ID}`, {
+                    signal: controller.signal
+                });
+                clearTimeout(timeoutId);
+                if (!response.ok) return;
+
+                const data = await response.json();
+                if (!data?.success || !Array.isArray(data.reviews)) return;
+
+                const topReviews = data.reviews
+                    .filter((review) => Number(review.starRating) >= MIN_STARS && String(review.comment || '').trim().length >= MIN_COMMENT_LENGTH)
+                    .slice(0, REVIEWS_TO_SHOW);
+
+                if (topReviews.length < REVIEWS_TO_SHOW) return;
+
+                renderTestimonials(topReviews);
+                renderReviewsCta(data.profileUrl);
+                injectAggregateRatingSchema(data.averageRating, data.totalReviewCount);
+            } catch (error) {
+                clearTimeout(timeoutId);
+                // Keep fallback testimonials if API is unavailable or request timed out.
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const href = this.getAttribute('href');
+                // Guard: bare "#" is an invalid querySelector selector — skip and let browser handle
+                if (!href || href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'start' });
+                    // Close mobile menu if open
+                    const mobileMenu = document.getElementById('mobileMenu');
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        const btn = document.querySelector('[aria-controls="mobileMenu"]');
+                        if (btn) {
+                            btn.setAttribute('aria-expanded', 'false');
+                            const icon = btn.querySelector('i');
+                            if (icon) { icon.classList.add('fa-bars'); icon.classList.remove('fa-times'); }
+                        }
+                    }
+                    // Move focus to target so screen readers announce the new section
+                    target.setAttribute('tabindex', '-1');
+                    target.focus({ preventScroll: true });
+                    target.addEventListener('blur', () => target.removeAttribute('tabindex'), { once: true });
+                }
+            });
+        });
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const mobileMenu = document.getElementById('mobileMenu');
+            const btn = document.querySelector('[aria-controls="mobileMenu"]');
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            if (btn) {
+                btn.setAttribute('aria-expanded', !isHidden);
+                const icon = btn.querySelector('i');
+                if (icon) {
+                    icon.classList.toggle('fa-bars', isHidden);
+                    icon.classList.toggle('fa-times', !isHidden);
+                }
+            }
+        }
+
+        // FAQ accordion
+        document.querySelectorAll('[data-faq]').forEach(item => {
+            const btn = item.querySelector('.faq-question');
+            btn.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+                // Close all
+                document.querySelectorAll('[data-faq]').forEach(other => {
+                    other.classList.remove('active');
+                    other.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+                });
+                // Toggle current
+                if (!isActive) {
+                    item.classList.add('active');
+                    btn.setAttribute('aria-expanded', 'true');
+                }
+            });
+        });
+
+        // Update copyright year
+        document.getElementById('copyright-year').textContent = new Date().getFullYear();
+        loadGoogleReviews();
+    </script>
+</body>
+</html>
