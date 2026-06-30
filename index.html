@@ -386,13 +386,31 @@
             .mobile-logo-container img { max-width: 90px; max-height: 90px; width: auto; height: auto; }
         }
 
+        /* ── Mobile typography — fixed sizes, no viewport scaling ── */
+        @media (max-width: 767px) {
+            html {
+                -webkit-text-size-adjust: 100%;
+                text-size-adjust: 100%;
+            }
+            .faq-question { font-size: 1rem; }
+            .pricing-effective { font-size: 0.875rem; }
+            .pricing-savings { font-size: 0.75rem; }
+            .pricing-lead { font-size: 1rem; }
+            .pricing-price { font-size: 2.25rem; }
+            .pricing-monthly-from { font-size: 0.75rem; }
+            .pricing-price-unit { font-size: 1rem; }
+            .pricing-card-badge span { font-size: 0.75rem; }
+            .pricing-disclaimer { font-size: 0.8125rem; }
+            .hero-editorial__copy h2 { font-size: 1.875rem !important; }
+            .hero-editorial__subtitle { font-size: 1rem !important; }
+            section h2.text-3xl { font-size: 1.875rem !important; }
+            section h3.text-2xl { font-size: 1.5rem !important; }
+        }
+
         /* ── Stats bar mobile ── */
         @media (max-width: 639px) {
             .stats-bar { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
-            .faq-question {
-                font-size: clamp(0.9375rem, 4.1vw, 1.0625rem);
-                padding: 1rem 0;
-            }
+            .faq-question { padding: 1rem 0; }
         }
 
         /* ── Reduced Motion ── */
@@ -405,6 +423,70 @@
         .text-white-70 { color: var(--text-on-dark-subtle); }
         .stats-bar-border { border-top: 1px solid oklch(99% 0.004 80 / 0.15); border-top: 1px solid rgba(254, 254, 254, 0.15); }
         .inset-panel { background-color: var(--navy-light); border: 1px solid var(--border-navy); }
+        .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
+        .contact-form__field { display: flex; flex-direction: column; gap: 0.375rem; }
+        .contact-form__field label {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+        .contact-form__field input,
+        .contact-form__field textarea {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 0.5rem;
+            border: 1px solid var(--border-navy);
+            background-color: var(--navy-deep);
+            color: var(--white);
+            font-family: inherit;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+        }
+        .contact-form__field input::placeholder,
+        .contact-form__field textarea::placeholder { color: var(--text-on-dark-subtle); }
+        .contact-form__field input:focus,
+        .contact-form__field textarea:focus {
+            outline: none;
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px oklch(75% 0.21 58 / 0.25);
+        }
+        .contact-form__field textarea { min-height: 8rem; resize: vertical; }
+        .contact-form__field--error input,
+        .contact-form__field--error textarea { border-color: #f87171; }
+        .contact-form__error {
+            font-size: 0.8125rem;
+            color: #fca5a5;
+            margin: 0;
+        }
+        .contact-form__status {
+            margin: 0;
+            padding: 0.875rem 1rem;
+            border-radius: 0.5rem;
+            font-size: 0.9375rem;
+            line-height: 1.5;
+        }
+        .contact-form__status--success {
+            background-color: oklch(75% 0.21 58 / 0.15);
+            color: var(--white);
+            border: 1px solid oklch(75% 0.21 58 / 0.35);
+        }
+        .contact-form__status--error {
+            background-color: oklch(60% 0.2 25 / 0.15);
+            color: #fecaca;
+            border: 1px solid oklch(60% 0.2 25 / 0.35);
+        }
+        .contact-form__submit { width: 100%; border: none; }
+        .contact-form__submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+        .contact-form__honeypot {
+            position: absolute;
+            left: -9999px;
+            width: 1px;
+            height: 1px;
+            overflow: hidden;
+        }
+        .contact-form__callout { margin: 0; font-size: 0.875rem; line-height: 1.5; }
         .min-h-400 { min-height: 400px; }
         .border-top-subtle { border-top: 1px solid rgba(254, 254, 254, 0.08); border-top: 1px solid oklch(99% 0.004 80 / 0.08); }
         .bg-footer { background-color: var(--footer-bg); }
@@ -1157,42 +1239,42 @@
 
             <div class="grid md:grid-cols-2 gap-12">
                 <div class="text-white">
-                    <h3 class="text-2xl md:text-3xl font-bold mb-8">Get In Touch</h3>
-                    <div class="space-y-6">
-                        <div class="flex items-start">
-                            <i class="fas fa-map-marker-alt text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
-                            <div class="ml-4">
-                                <p class="font-bold text-lg mb-1">Address</p>
-                                <p class="text-on-dark-muted leading-relaxed">1025 Smith Loop<br>Malvern, Arkansas 72104</p>
-                            </div>
+                    <form id="contact-form" class="contact-form" novalidate>
+                        <div class="contact-form__honeypot" aria-hidden="true">
+                            <label for="contact-website">Website</label>
+                            <input type="text" id="contact-website" name="website" tabindex="-1" autocomplete="off">
                         </div>
 
-                        <div class="flex items-start">
-                            <i class="fas fa-phone text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
-                            <div class="ml-4">
-                                <p class="font-bold text-lg mb-1">Phone</p>
-                                <a href="tel:501-732-9535" class="link-on-dark">(501) 732-9535</a>
-                            </div>
+                        <div class="contact-form__field">
+                            <label for="contact-name">Name <span class="text-highlight" aria-hidden="true">*</span></label>
+                            <input type="text" id="contact-name" name="name" required autocomplete="name" placeholder="Your name">
+                            <p class="contact-form__error" id="contact-name-error" hidden></p>
                         </div>
 
-                        <div class="flex items-start">
-                            <i class="fas fa-globe text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
-                            <div class="ml-4">
-                                <p class="font-bold text-lg mb-1">Website</p>
-                                <a href="http://www.smithlooprvpark.com" class="link-on-dark">www.smithlooprvpark.com</a>
-                            </div>
+                        <div class="contact-form__field">
+                            <label for="contact-email">Email <span class="text-highlight" aria-hidden="true">*</span></label>
+                            <input type="email" id="contact-email" name="email" required autocomplete="email" placeholder="you@example.com" inputmode="email">
+                            <p class="contact-form__error" id="contact-email-error" hidden></p>
                         </div>
 
-                        <div class="flex items-start">
-                            <i class="fab fa-facebook text-highlight text-xl w-8 mt-1" aria-hidden="true"></i>
-                            <div class="ml-4">
-                                <p class="font-bold text-lg mb-1">Follow Us</p>
-                                <a href="https://www.facebook.com/profile.php?id=61573804288960" target="_blank" rel="noopener noreferrer" class="link-on-dark">Facebook Page</a>
-                            </div>
+                        <div class="contact-form__field">
+                            <label for="contact-phone">Phone</label>
+                            <input type="tel" id="contact-phone" name="phone" autocomplete="tel" placeholder="(501) 555-1234" inputmode="tel">
                         </div>
-                    </div>
 
-                    <!-- Office Hours (moved from right column) -->
+                        <div class="contact-form__field">
+                            <label for="contact-message">Message <span class="text-highlight" aria-hidden="true">*</span></label>
+                            <textarea id="contact-message" name="message" required placeholder="Tell us about your stay — dates, site type, or any questions you have."></textarea>
+                            <p class="contact-form__error" id="contact-message-error" hidden></p>
+                        </div>
+
+                        <p id="contact-form-status" class="contact-form__status" role="status" aria-live="polite" hidden></p>
+
+                        <button type="submit" class="btn-primary contact-form__submit" id="contact-form-submit">Send Message</button>
+
+                        <p class="contact-form__callout text-on-dark-muted">Prefer to talk? <a href="tel:501-732-9535" class="link-on-dark font-semibold">Call (501) 732-9535</a></p>
+                    </form>
+
                     <div class="mt-8 p-6 rounded-xl inset-panel">
                         <h4 class="font-bold text-lg mb-3 text-highlight">Office Hours & Info</h4>
                         <div class="space-y-2 text-on-dark-muted text-sm">
@@ -1527,5 +1609,7 @@
         document.getElementById('copyright-year').textContent = new Date().getFullYear();
         loadGoogleReviews();
     </script>
+    <script src="assets/js/contact-form.config.js"></script>
+    <script src="assets/js/contact-form.js"></script>
 </body>
 </html>
