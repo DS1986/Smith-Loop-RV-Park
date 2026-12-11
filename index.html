@@ -797,59 +797,16 @@
     <!-- Testimonials (Google Reviews)           -->
     <!-- Update process:
          1) Featurable widget ID lives in FEATURABLE_WIDGET_ID in the script block
-         2) Section auto-renders from Featurable API when available
-         3) If fetch fails, fallback cards below remain visible
+         2) Section stays hidden until real reviews load from the Featurable API
     -->
     <!-- ════════════════════════════════════════ -->
-    <section id="testimonials" class="py-24 bg-campground-light">
+    <section id="testimonials" class="py-24 bg-campground-light" hidden>
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12">
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">What Our Guests Say</h2>
             </div>
 
-            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
-                    <div class="text-highlight-readable text-lg mb-4">
-                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                    </div>
-                    <p class="text-gray-dark leading-relaxed mb-6 italic">"Clean, well-maintained park with friendly owners. Full hookups worked perfectly and the location is great for exploring Hot Springs. We'll definitely be back!"</p>
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">SM</div>
-                        <div>
-                            <p class="font-bold text-campground-dark text-sm">Sarah M.</p>
-                            <p class="text-gray-dark text-xs">Weekend Traveler</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
-                    <div class="text-highlight-readable text-lg mb-4">
-                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                    </div>
-                    <p class="text-gray-dark leading-relaxed mb-6 italic">"We've been staying monthly for six months now and love it. Quiet, affordable, and feels like home. The owners really care about keeping the park in great shape."</p>
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">JL</div>
-                        <div>
-                            <p class="font-bold text-campground-dark text-sm">James & Linda R.</p>
-                            <p class="text-gray-dark text-xs">Monthly Guests</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="bg-white p-8 rounded-xl card-lift shadow-md">
-                    <div class="text-highlight-readable text-lg mb-4">
-                        <i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i><i class="fas fa-star" aria-hidden="true"></i>
-                    </div>
-                    <p class="text-gray-dark leading-relaxed mb-6 italic">"Perfect stopover on our road trip through Arkansas. Easy access, pet friendly, and the price is right. The kids loved being so close to the river."</p>
-                    <div class="flex items-center">
-                        <div class="w-10 h-10 rounded-full icon-tile flex items-center justify-center text-white font-bold text-sm mr-3">MF</div>
-                        <div>
-                            <p class="font-bold text-campground-dark text-sm">The Martinez Family</p>
-                            <p class="text-gray-dark text-xs">Nightly Stay</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8"></div>
 
             <div id="testimonials-cta" class="text-center mt-10"></div>
         </div>
@@ -1453,6 +1410,7 @@
             }).join('');
 
             grid.innerHTML = cards;
+            document.getElementById('testimonials').hidden = false;
         }
 
         function renderReviewsCta(profileUrl) {
@@ -1492,7 +1450,7 @@
                 renderReviewsCta(data.profileUrl);
             } catch (error) {
                 clearTimeout(timeoutId);
-                // Keep fallback testimonials if API is unavailable or request timed out.
+                // No reviews, no section: it stays hidden if the API is unavailable or times out.
             }
         }
 
