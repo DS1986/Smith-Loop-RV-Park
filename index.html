@@ -41,6 +41,22 @@
         "petsAllowed": true
     }
     </script>
+    <script>
+        // Scroll reveals for [data-reveal]. Kept apart from the page script so an error there can never leave content hidden.
+        if ('IntersectionObserver' in window) {
+            document.documentElement.classList.add('js');
+            document.addEventListener('DOMContentLoaded', () => {
+                const io = new IntersectionObserver((entries) => entries.forEach((entry) => {
+                    // bottom < 0: already scrolled past (page opened at an anchor), so show it without waiting
+                    if (entry.isIntersecting || entry.boundingClientRect.bottom < 0) {
+                        entry.target.classList.add('is-in');
+                        io.unobserve(entry.target);
+                    }
+                }), { rootMargin: '0px 0px -8% 0px' });
+                document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+            });
+        }
+    </script>
     <link rel="preload" as="image" href="assets/images/og-background-1280.webp" media="(max-width: 1023px)" type="image/webp">
     <link rel="preload" as="image" href="assets/images/og-background-2560.webp" media="(min-width: 1024px)" type="image/webp">
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
@@ -160,8 +176,12 @@
             display: flex;
             align-items: center;
             justify-content: flex-start;
-            min-height: 100vh;
-            min-height: 100dvh;
+            /* the photo is scaled and shifted by the motion block; clip (hidden is the old-Safari fallback) does not turn the hero into a scroll container */
+            overflow: hidden;
+            overflow: clip;
+            /* minus the 5rem fixed nav, so the hero ends at the fold */
+            min-height: calc(100vh - 5rem);
+            min-height: calc(100dvh - 5rem);
             padding:
                 clamp(5.5rem, 12vh, 7rem)
                 clamp(1.25rem, 5vw, 4rem);
@@ -236,9 +256,10 @@
             line-height: 1.5;
         }
         .hero-editorial__facts > span:not(:last-child)::after {
-            content: " · ";
+            content: "·";
+            margin: 0 0.5em; /* spaces in content collapse at the edge of a flex item */
             font-weight: 400;
-            color: oklch(99% 0.004 80 / 0.35);
+            color: oklch(99% 0.004 80 / 0.5);
         }
         .hero-editorial__facts strong {
             color: var(--coral);
@@ -283,7 +304,7 @@
                         oklch(17% 0.063 250 / 0.12) 68%,
                         transparent 86%);
             }
-            .hero-editorial__copy h2 {
+            .hero-editorial__copy h1 {
                 text-shadow:
                     0 1px 2px oklch(17% 0.063 250 / 0.95),
                     0 4px 20px oklch(17% 0.063 250 / 0.65);
@@ -384,7 +405,7 @@
             .pricing-price-unit { font-size: 1rem; }
             .pricing-card-badge span { font-size: 0.75rem; }
             .pricing-disclaimer { font-size: 0.8125rem; }
-            .hero-editorial__copy h2 { font-size: 1.875rem !important; }
+            .hero-editorial__copy h1 { font-size: 1.875rem !important; }
             .hero-editorial__subtitle { font-size: 1rem !important; }
             section h2.text-3xl { font-size: 1.875rem !important; }
             section h3.text-2xl { font-size: 1.5rem !important; }
@@ -393,6 +414,35 @@
         /* ── FAQ mobile ── */
         @media (max-width: 639px) {
             .faq-question { padding: 1rem 0; }
+        }
+
+        /* ── Motion: hero entrance, scroll reveals ── */
+        /* Only a "from" frame with backwards fill: when an animation ends the element is back on its own styles, so hover lifts still work. */
+        @keyframes rise { from { opacity: 0; transform: translateY(1.5rem); } }
+        @keyframes blur-rise { from { opacity: 0; transform: translateY(1.5rem); filter: blur(10px); } }
+        @keyframes settle { from { scale: 1.08; } }
+        @keyframes drift { to { translate: 0 12%; } }
+        /* Screen + no-preference: print and reduced-motion visitors get the plain page */
+        @media screen and (prefers-reduced-motion: no-preference) {
+            /* Siblings cascade 120ms apart */
+            .hero-editorial__copy > :nth-child(2), [data-reveal]:nth-child(2) { --d: 120ms; }
+            .hero-editorial__copy > :nth-child(3), [data-reveal]:nth-child(3) { --d: 240ms; }
+            .hero-editorial__copy > :nth-child(4), [data-reveal]:nth-child(4) { --d: 360ms; }
+            .hero-editorial__copy > :nth-child(5), [data-reveal]:nth-child(5) { --d: 480ms; }
+            .hero-editorial__copy > * { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--d, 0ms)) backwards; }
+            .hero-editorial__copy > h1 { animation-name: blur-rise; animation-duration: 1.1s; }
+            .hero-editorial__bg { animation: settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+            /* Photo drifts slower than the page as the hero scrolls away. Browsers without scroll timelines keep it still. */
+            @supports (animation-timeline: scroll(root)) {
+                .hero-editorial__bg {
+                    animation: settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards, drift linear both;
+                    animation-timeline: auto, scroll(root);
+                    animation-range: normal, 0 100vh;
+                }
+            }
+            /* .js is set in <head> only when the observer exists, so content is never hidden without a way to show it */
+            .js [data-reveal]:not(.is-in) { opacity: 0; }
+            .js [data-reveal].is-in { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0ms) backwards; }
         }
 
         /* ── Reduced Motion ── */
@@ -675,7 +725,6 @@
     </nav>
 
     <main>
-    <h1 class="sr-only">Smith Loop RV Park</h1>
     <!-- ════════════════════════════════════════ -->
     <!-- Hero Section                            -->
     <!-- ════════════════════════════════════════ -->
@@ -684,7 +733,7 @@
         <div class="hero-editorial__scrim" aria-hidden="true"></div>
         <div class="hero-editorial__layout">
             <div class="hero-editorial__copy">
-                <h2 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-white leading-tight">Welcome to <span class="text-highlight">Smith Loop</span><br class="hero-editorial__title-break"> RV Park</h2>
+                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold mb-3 text-white leading-tight">Welcome to <span class="text-highlight">Smith Loop</span><br class="hero-editorial__title-break"> RV Park</h1>
                 <p class="text-highlight text-sm font-bold uppercase tracking-widest mb-4">Malvern, Arkansas</p>
                 <p class="hero-editorial__subtitle text-base md:text-lg mb-6 font-light leading-relaxed text-hero-subtitle">Full-service RV park in the Ouachita region. Weekly and monthly sites with complete hookups.</p>
                 <div class="hero-editorial__actions">
@@ -706,13 +755,13 @@
     <!-- ════════════════════════════════════════ -->
     <section id="about" class="py-20 bg-campground-light">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">About Our Park</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Located in the heart of Arkansas, Smith Loop RV Park provides a peaceful retreat for travelers and long-term guests alike. Our friendly atmosphere makes us the perfect choice for your next adventure, whether you're passing through or putting down roots.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-12">
-                <div class="text-center">
+                <div class="text-center" data-reveal>
                     <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <i class="fas fa-campground text-highlight-readable text-2xl" aria-hidden="true"></i>
                     </div>
@@ -720,7 +769,7 @@
                     <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
                 </div>
 
-                <div class="text-center">
+                <div class="text-center" data-reveal>
                     <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <i class="fas fa-wifi text-highlight-readable text-2xl" aria-hidden="true"></i>
                     </div>
@@ -728,7 +777,7 @@
                     <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
                 </div>
 
-                <div class="text-center">
+                <div class="text-center" data-reveal>
                     <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
                         <i class="fas fa-tree text-highlight-readable text-2xl" aria-hidden="true"></i>
                     </div>
@@ -744,13 +793,13 @@
     <!-- ════════════════════════════════════════ -->
     <section id="amenities" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Park Amenities</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need. Nothing you don't.</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
-                <div class="flex items-start gap-5">
+                <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
                         <i class="fas fa-plug text-highlight-readable text-lg" aria-hidden="true"></i>
                     </div>
@@ -760,7 +809,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-start gap-5">
+                <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
                         <i class="fas fa-car text-highlight-readable text-lg" aria-hidden="true"></i>
                     </div>
@@ -770,7 +819,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-start gap-5">
+                <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
                         <i class="fas fa-paw text-highlight-readable text-lg" aria-hidden="true"></i>
                     </div>
@@ -780,7 +829,7 @@
                     </div>
                 </div>
 
-                <div class="flex items-start gap-5">
+                <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
                         <i class="fas fa-clock text-highlight-readable text-lg" aria-hidden="true"></i>
                     </div>
@@ -802,13 +851,13 @@
     <!-- ════════════════════════════════════════ -->
     <section id="testimonials" class="py-24 bg-campground-light" hidden>
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">What Our Guests Say</h2>
             </div>
 
-            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8"></div>
+            <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8" data-reveal></div>
 
-            <div id="testimonials-cta" class="text-center mt-10"></div>
+            <div id="testimonials-cta" class="text-center mt-10" data-reveal></div>
         </div>
     </section>
 
@@ -817,12 +866,12 @@
     <!-- ════════════════════════════════════════ -->
     <section id="pricing" class="section-dark py-12 sm:py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
-            <div class="text-center mb-8 sm:mb-10">
+            <div class="text-center mb-8 sm:mb-10" data-reveal>
                 <h2 class="text-3xl md:text-5xl mb-4">RV Site Rates</h2>
-                <p class="pricing-lead text-on-dark-muted max-w-2xl mx-auto leading-relaxed">Stay a week or a season — 24 full-hookup back-in sites with better rates the longer you stay.</p>
+                <p class="pricing-lead text-on-dark-muted max-w-2xl mx-auto leading-relaxed">Stay a week or a season — 24 full-hookup back&#8209;in sites with better rates the longer you stay.</p>
             </div>
 
-            <div class="pricing-includes max-w-3xl mx-auto mb-8 sm:mb-12">
+            <div class="pricing-includes max-w-3xl mx-auto mb-8 sm:mb-12" data-reveal>
                 <p class="text-center text-white font-bold text-sm uppercase tracking-widest mb-4 sm:mb-5">Every Site Includes</p>
                 <ul class="pricing-includes-list text-sm text-on-dark-muted">
                     <li class="flex items-center">
@@ -840,7 +889,7 @@
                 </ul>
             </div>
 
-            <div class="pricing-grid">
+            <div class="pricing-grid" data-reveal>
                 <!-- Monthly — Best Value (shown first on mobile) -->
                 <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card pricing-featured">
                     <div class="pricing-card-badge bg-campground-accent text-campground-dark">
@@ -967,12 +1016,12 @@
     <!-- ════════════════════════════════════════ -->
     <section id="rental" class="py-20 bg-campground-light">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Cottage Rental Available</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Sleeps 4. Full kitchen. Private bathroom. No booking fees.</p>
             </div>
 
-            <div class="max-w-4xl mx-auto">
+            <div class="max-w-4xl mx-auto" data-reveal>
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden card-lift">
                     <div class="md:flex">
                         <div class="md:w-1/2 p-8 md:p-10">
@@ -1021,12 +1070,12 @@
     <!-- ════════════════════════════════════════ -->
     <section id="faq" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Frequently Asked Questions</h2>
                 <p class="faq-intro text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need to know before your&nbsp;stay</p>
             </div>
 
-            <div class="max-w-3xl mx-auto">
+            <div class="max-w-3xl mx-auto" data-reveal>
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1">
                         <span>What hookups are available at each site?</span>
@@ -1115,13 +1164,13 @@
     <!-- ════════════════════════════════════════ -->
     <section id="attractions" class="py-20 bg-campground-light">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Nearby Attractions</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Hot Springs, Lake Catherine, and the Ouachita River are all within 25 miles.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
                         <img src="assets/images/hot-springs-national-park.webp" alt="Hot Springs National Park" class="w-full h-full object-cover attraction-img" loading="lazy">
                     </div>
@@ -1134,7 +1183,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
                         <img src="assets/images/lakecatherine_f.webp" alt="Lake Catherine State Park" class="w-full h-full object-cover attraction-img" loading="lazy">
                     </div>
@@ -1147,7 +1196,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card">
+                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
                         <img src="assets/images/ouachita-river.webp" alt="Ouachita River" class="w-full h-full object-cover attraction-img" loading="lazy">
                     </div>
@@ -1168,13 +1217,13 @@
     <!-- ════════════════════════════════════════ -->
     <section id="contact" class="section-dark py-20">
         <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12">
+            <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl mb-4">Contact Us</h2>
                 <p class="text-on-dark-muted text-lg leading-relaxed">Ready to book your stay or have questions? Get in touch with us today!</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-12">
-                <div class="text-white">
+                <div class="text-white" data-reveal>
                     <!-- The action is the no-JavaScript fallback; contact-form.js reads the address from it. -->
                     <form id="contact-form" class="contact-form" action="https://formsubmit.co/smithloop1052@gmail.com" method="POST">
                         <input type="hidden" name="_subject" value="Smith Loop RV Park — Website inquiry">
@@ -1215,7 +1264,7 @@
                     </form>
 
                     <div class="mt-8 p-6 rounded-xl inset-panel">
-                        <h4 class="font-bold text-lg mb-3 text-highlight">Office Hours & Info</h4>
+                        <h3 class="font-bold text-lg mb-3 text-highlight">Office Hours &amp; Info</h3>
                         <div class="space-y-2 text-on-dark-muted text-sm">
                             <p><strong class="text-white">Office:</strong> Monday - Sunday, 8:00 AM - 6:00 PM</p>
                             <p><strong class="text-white">Check-in:</strong> 1:00 PM</p>
@@ -1227,7 +1276,7 @@
 
                 <!-- Google Maps -->
                 <div>
-                    <div class="rounded-xl overflow-hidden shadow-lg h-full min-h-400">
+                    <div class="rounded-xl overflow-hidden shadow-lg h-full min-h-400" data-reveal>
                         <iframe
                             src="https://www.google.com/maps?q=1052+Smith+Loop,+Malvern,+AR+72104&output=embed"
                             width="100%"
