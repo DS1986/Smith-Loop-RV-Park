@@ -92,6 +92,7 @@
             --footer-text:         #9aa8b8;
             --border-warm:         #e5dfd6;
             --border-navy:         #2a4568;
+            --focus-ring:          var(--navy-deep);
         }
 
         /* OKLCH overrides for modern browsers — perceptually uniform, tinted neutrals */
@@ -161,7 +162,8 @@
         .hover\:bg-nav-hover:hover { background-color: var(--nav-hover-bg); }
 
         /* ── Typography ── */
-        html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; }
+        /* scroll-padding keeps anchor targets and keyboard focus clear of the fixed 5rem nav */
+        html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
         body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 18px; color: var(--text-body); }
         h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }
 
@@ -294,15 +296,22 @@
             }
             /* Shift photo right so warm RV light clears the lower-left copy */
             .hero-editorial__bg { background-position: 84% 22%; }
-            /* Stronger fade only behind the bottom text band; upper photo stays open */
-            .hero-editorial__scrim {
+            /* The fade hangs off the copy, not the hero: on short screens the copy fills most of the hero, and a fade sized in % of the hero ended below the headline. The hero clips the overshoot. */
+            .hero-editorial__scrim { display: none; }
+            .hero-editorial__copy { position: relative; }
+            .hero-editorial__copy::before {
+                content: "";
+                position: absolute;
+                inset: -5rem -4rem -4rem;
+                z-index: -1;
+                pointer-events: none;
+                /* 5rem is the top of the headline, 10rem is past the amber place line: the two points where the photo's lit RV would otherwise cost contrast */
                 background:
-                    linear-gradient(to top,
-                        oklch(17% 0.063 250 / 0.96) 0%,
-                        oklch(17% 0.063 250 / 0.82) 20%,
-                        oklch(17% 0.063 250 / 0.52) 45%,
-                        oklch(17% 0.063 250 / 0.12) 68%,
-                        transparent 86%);
+                    linear-gradient(to bottom,
+                        transparent,
+                        rgba(14, 27, 52, 0.64) 5rem,
+                        rgba(14, 27, 52, 0.82) 10rem,
+                        rgba(14, 27, 52, 0.92));
             }
             .hero-editorial__copy h1 {
                 text-shadow:
@@ -317,6 +326,10 @@
                 color: oklch(99% 0.004 80 / 0.95);
             }
             .hero-editorial__layout { max-width: none; }
+        }
+        /* Upright tablets crop the photo to a tall slice: pull the RV right so the copy sits on the dark field, as on desktop */
+        @media (min-width: 640px) and (max-width: 1023px) {
+            .hero-editorial__bg { background-position: 50% 34%; }
         }
 
         /* ── Buttons ── */
@@ -360,7 +373,6 @@
             text-wrap: pretty;
         }
         .faq-question:hover { color: var(--accent-on-light); }
-        .faq-question:focus { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
         .faq-chevron {
             transition: transform 0.3s ease;
             color: var(--accent-on-light);
@@ -385,9 +397,12 @@
         }
         @media (max-width: 1023px) {
             .mobile-navbar { padding-bottom: 0; overflow: visible; }
-            .mobile-navbar::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 25%); width: 103px; height: 103px; background-color: var(--white); border-radius: 50%; z-index: 5; }
-            .mobile-logo-container { position: absolute; bottom: 0; left: 50%; transform: translate(-50%, 25%); z-index: 10; display: flex; align-items: center; justify-content: center; width: 103px; height: 103px; }
+            /* Logo and its white disc hang from the 5rem bar, not the nav's bottom edge, which moves down when the menu opens */
+            .mobile-navbar::after { content: ''; position: absolute; top: 5rem; left: 50%; transform: translate(-50%, -75%); width: 103px; height: 103px; background-color: var(--white); border-radius: 50%; z-index: 5; }
+            .mobile-logo-container { position: absolute; top: 5rem; left: 50%; transform: translate(-50%, -75%); z-index: 10; display: flex; align-items: center; justify-content: center; width: 103px; height: 103px; }
             .mobile-logo-container img { max-width: 90px; max-height: 90px; width: auto; height: auto; }
+            /* Scrolls inside the screen when it is taller than the viewport (landscape phones, heavy zoom); the top padding clears the logo */
+            #mobileMenu { max-height: calc(100vh - 5rem); max-height: calc(100dvh - 5rem); overflow-y: auto; padding-top: 1.5rem; }
         }
 
         /* ── Mobile typography — fixed sizes, no viewport scaling ── */
@@ -642,11 +657,13 @@
         @media (min-width: 1280px) {
             .pricing-cta--long { font-size: 0.8125rem; }
         }
-        section[id] { scroll-margin-top: 5.5rem; }
         /* ── Focus states ── */
-        a:focus, button:focus { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+        /* The ring is navy on light surfaces (amber on white is only 2.5:1) and amber on dark ones. White pricing cards sit inside a dark section, so they switch back. */
+        .section-dark, .hero-editorial, .bg-footer { --focus-ring: var(--orange); }
+        .pricing-card { --focus-ring: var(--navy-deep); }
+        a:focus, button:focus { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
         a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
-        a:focus-visible, button:focus-visible { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
+        a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
     </style>
     <!-- FAQ accessible without JavaScript -->
     <noscript>
@@ -1524,6 +1541,13 @@
                 }
             }
         }
+
+        // Escape closes the open menu and hands focus back to its button
+        document.addEventListener('keydown', (event) => {
+            if (event.key !== 'Escape' || document.getElementById('mobileMenu').classList.contains('hidden')) return;
+            toggleMobileMenu();
+            document.querySelector('[aria-controls="mobileMenu"]').focus();
+        });
 
         // FAQ accordion
         document.querySelectorAll('[data-faq]').forEach(item => {
