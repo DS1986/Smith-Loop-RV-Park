@@ -1,6 +1,6 @@
 # Smith Loop RV Park
 
-Marketing website for [Smith Loop RV Park](http://www.smithlooprvpark.com) — a family-run full-service RV park in Malvern, Arkansas.
+Marketing website for [Smith Loop RV Park](https://smithlooprvpark.org) — a family-run full-service RV park in Malvern, Arkansas.
 
 ## About
 
