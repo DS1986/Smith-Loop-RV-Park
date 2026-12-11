@@ -122,7 +122,8 @@
             }
 
             const data = await response.json().catch(() => ({}));
-            if (data.success === false) {
+            // FormSubmit answers HTTP 200 with success as the string "true" or "false".
+            if (String(data.success) !== 'true') {
                 throw new Error(data.message || 'Mailer rejected the submission');
             }
 
