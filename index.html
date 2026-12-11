@@ -66,10 +66,8 @@
             --text-on-dark-muted:  #a8c5d5;
             --text-on-dark-subtle: #8fa3b8;
             --text-on-dark-body:   #f5ebe0;
-            --accent-on-light:     #f59e0b;
-            --coral-on-light:      #fb923c;
-            --icon-on-navy:        #ffe0a8;
-            --accent-soft:         rgba(245, 158, 11, 0.16);
+            --accent-on-light:     #a34a08;
+            --coral-on-light:      #a34a08;
             --accent-soft-coral:   rgba(255, 204, 112, 0.28);
             --nav-text:            #3d4a5c;
             --nav-hover-bg:        #f3efe8;
@@ -97,10 +95,8 @@
                 --text-on-dark-muted:  oklch(84% 0.022 230);
                 --text-on-dark-subtle: oklch(72% 0.020 230);
                 --text-on-dark-body:   oklch(94% 0.030 85);
-                --accent-on-light:     oklch(72% 0.21 58);
-                --coral-on-light:      oklch(74% 0.20 58);
-                --icon-on-navy:        oklch(89% 0.12 65);
-                --accent-soft:         oklch(75% 0.21 58 / 0.16);
+                --accent-on-light:     oklch(51.5% 0.135 49);
+                --coral-on-light:      oklch(51.5% 0.135 49);
                 --accent-soft-coral:   oklch(86% 0.17 62 / 0.28);
                 --nav-text:            oklch(38% 0.022 255);
                 --nav-hover-bg:        oklch(95% 0.012 80);
@@ -118,23 +114,13 @@
          */
 
         /* Utility classes */
-        .bg-campground-dark { background-color: var(--navy); }
-        .bg-campground-deep { background-color: var(--navy-deep); }
         .bg-campground-light { background-color: var(--cream); }
         .bg-campground-accent { background-color: var(--orange); }
-        .bg-campground-secondary { background-color: var(--coral); }
-        .bg-campground-muted { background-color: var(--text-muted); }
         .icon-tile {
             background-color: var(--navy-deep);
         }
-        .icon-tile i {
-            color: var(--icon-on-navy);
-        }
 
         .text-campground-dark { color: var(--text-primary); }
-        .text-campground-light { color: var(--cream); }
-        .text-campground-accent { color: var(--orange); }
-        .text-campground-secondary { color: var(--coral); }
         .text-highlight { color: var(--coral); }
         .text-highlight-readable { color: var(--coral-on-light); }
         /* Icons on light surfaces (pricing cards, cottage list) */
@@ -142,25 +128,20 @@
         .bg-campground-light .text-highlight-readable {
             color: var(--accent-on-light);
         }
-        .text-campground-muted { color: var(--text-muted); }
+        /* Navy icon tiles are a dark surface: keep the bright orange there */
+        .icon-tile .text-highlight-readable { color: var(--orange); }
         .text-on-dark-muted { color: var(--text-on-dark-muted); }
-        .text-on-dark-subtle { color: var(--text-on-dark-subtle); }
-        .text-accent-on-light { color: var(--accent-on-light); }
         .text-nav { color: var(--nav-text); }
         .text-footer-muted { color: var(--footer-text); }
         .text-gray-dark { color: var(--text-body); }
 
         .border-campground-accent { border-color: var(--orange); }
-        .border-campground-dark { border-color: var(--navy-deep); }
         .border-nav { border-color: var(--nav-border); }
-        .border-warm { border-color: var(--border-warm); }
-
-        .bg-nav-hover { background-color: var(--nav-hover-bg); }
-        .bg-accent-soft { background-color: var(--accent-soft); }
 
         .hover\:text-campground-accent:hover { color: var(--orange); }
+        /* Bright orange is too pale on the white nav; the footer is dark and keeps it */
+        nav .hover\:text-campground-accent:hover { color: var(--accent-on-light); }
         .hover\:bg-nav-hover:hover { background-color: var(--nav-hover-bg); }
-        .hover\:text-white:hover { color: var(--white); }
 
         /* ── Typography ── */
         html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; }
@@ -168,7 +149,7 @@
         h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }
 
         /* ── Skip to Content (Accessibility) ── */
-        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--white); padding: 12px 24px; border-radius: 0 0 8px 8px; font-weight: 700; z-index: 100; transition: top 0.2s; }
+        .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--navy-deep); padding: 12px 24px; border-radius: 0 0 8px 8px; font-weight: 700; z-index: 100; transition: top 0.2s; }
         .skip-link:focus { top: 0; }
 
         /* ── Hero — copy on photo’s dark left field; RV + warm light stays open on right ── */
@@ -317,7 +298,7 @@
         }
 
         /* ── Buttons ── */
-        .btn-primary { display: inline-block; background-color: var(--orange); color: var(--white); border: 2px solid var(--orange); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
+        .btn-primary { display: inline-block; background-color: var(--orange); color: var(--navy-deep); border: 2px solid var(--orange); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45); box-shadow: 0 4px 16px oklch(75% 0.21 58 / 0.45); }
         .btn-secondary { display: inline-block; background-color: transparent; color: var(--white); border: 2px solid rgba(254, 254, 254, 0.4); border: 2px solid oklch(99% 0.004 80 / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-secondary:hover { background-color: var(--white); color: var(--navy-deep); border-color: var(--white); }
@@ -356,11 +337,11 @@
             line-height: 1.45;
             text-wrap: pretty;
         }
-        .faq-question:hover { color: var(--orange); }
+        .faq-question:hover { color: var(--accent-on-light); }
         .faq-question:focus { outline: 2px solid var(--orange); outline-offset: 2px; border-radius: 4px; }
         .faq-chevron {
             transition: transform 0.3s ease;
-            color: var(--orange);
+            color: var(--accent-on-light);
             font-size: 0.875rem;
             flex-shrink: 0;
             margin-top: 0.2rem;
@@ -408,9 +389,8 @@
             section h3.text-2xl { font-size: 1.5rem !important; }
         }
 
-        /* ── Stats bar mobile ── */
+        /* ── FAQ mobile ── */
         @media (max-width: 639px) {
-            .stats-bar { grid-template-columns: repeat(2, 1fr) !important; gap: 16px !important; }
             .faq-question { padding: 1rem 0; }
         }
 
@@ -421,8 +401,6 @@
 
         /* ── Utility classes (extracted from inline styles) ── */
         .text-hero-subtitle { color: var(--text-on-dark-muted); }
-        .text-white-70 { color: var(--text-on-dark-subtle); }
-        .stats-bar-border { border-top: 1px solid oklch(99% 0.004 80 / 0.15); border-top: 1px solid rgba(254, 254, 254, 0.15); }
         .inset-panel { background-color: var(--navy-light); border: 1px solid var(--border-navy); }
         .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .contact-form__field { display: flex; flex-direction: column; gap: 0.375rem; }
@@ -497,7 +475,6 @@
         .pricing-card-body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.25rem, 4vw, 2rem); }
         .pricing-card-footer { margin-top: auto; }
         .pricing-card-badge { text-align: center; padding: 0.5rem 0; min-height: 2rem; display: flex; align-items: center; justify-content: center; }
-        .pricing-card-badge--empty { visibility: hidden; }
         .pricing-card-badge--travel { background-color: var(--accent-soft-coral); }
         .pricing-card-badge--travel span { color: var(--coral-on-light); }
         .pricing-card-badge--unavailable { background-color: var(--text-muted); }
@@ -658,7 +635,7 @@
                     <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
                     <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
                     <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                    <a href="tel:501-732-9535" class="btn-nav text-white px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg">
+                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg">
                         Call to Book
                     </a>
                 </div>
@@ -689,7 +666,7 @@
                 <a href="#rental" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
                 <a href="#attractions" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
                 <a href="#contact" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                <a href="tel:501-732-9535" class="bg-campground-accent hover:opacity-90 text-white block px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wider text-center transition duration-300 mt-4">
+                <a href="tel:501-732-9535" class="bg-campground-accent hover:opacity-90 text-campground-dark block px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wider text-center transition duration-300 mt-4">
                     Call to Book
                 </a>
             </div>
@@ -908,7 +885,7 @@
             <div class="pricing-grid">
                 <!-- Monthly — Best Value (shown first on mobile) -->
                 <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card pricing-featured">
-                    <div class="pricing-card-badge bg-campground-accent text-white">
+                    <div class="pricing-card-badge bg-campground-accent text-campground-dark">
                         <span class="font-bold uppercase tracking-widest">Best Value</span>
                     </div>
                     <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
@@ -1071,7 +1048,7 @@
                         </div>
                         <div class="md:w-1/2 relative min-h-400">
                             <img src="assets/images/cottage-1.webp" alt="Smith Loop RV Park cottage rental" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
-                            <div class="absolute top-4 right-4 bg-campground-accent text-white px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
+                            <div class="absolute top-4 right-4 bg-campground-accent text-campground-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
                                 <i class="fas fa-home mr-1" aria-hidden="true"></i>Cottage Rental
                             </div>
                         </div>
