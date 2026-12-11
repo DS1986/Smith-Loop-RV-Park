@@ -276,7 +276,7 @@ As more park-specific photos are taken, swap out the attraction images and place
 - **Left column:** Contact info (keep as-is)
 - **Right column:** Replace the "Park Hours & Information" box with a **Google Maps embed** showing the park location. Move office hours to the left column below contact info.
 
-**Google Maps:** Embed iframe for "1025 Smith Loop, Malvern, Arkansas 72104". Responsive, rounded corners.
+**Google Maps:** Embed iframe for "1052 Smith Loop, Malvern, Arkansas 72104". Responsive, rounded corners.
 
 ### 13. Footer (keep, minor refinements)
 
