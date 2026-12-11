@@ -4,7 +4,7 @@ Marketing website for [Smith Loop RV Park](https://smithlooprvpark.org) — a fa
 
 ## About
 
-Single-page static site built with HTML, Tailwind CSS 2 (a trimmed copy in `assets/css/`), and Font Awesome. The primary conversion action is a phone call to **(501) 732-9535**.
+Single-page static site built with HTML, Tailwind CSS 2 (a trimmed copy in `assets/css/`), and inline SVG icons from Font Awesome Free (defined once at the top of `<body>` in `index.html`). The primary conversion action is a phone call to **(501) 732-9535**.
 
 See [PRODUCT.md](PRODUCT.md) for brand voice, audience, and design principles.
 
@@ -15,6 +15,7 @@ See [PRODUCT.md](PRODUCT.md) for brand voice, audience, and design principles.
 ├── assets/css/         # Trimmed Tailwind stylesheet
 ├── assets/images/      # Logos and image assets
 ├── assets/js/          # Contact form script
+├── _headers            # Cloudflare cache rules for images
 ├── PRODUCT.md          # Product and brand guidelines
 └── docs/               # Design specs and documentation
 ```

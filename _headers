@@ -1,0 +1,5 @@
+# Response headers for Cloudflare.
+# Browsers may keep photos and logos for a week without asking again.
+# When you replace a picture, give it a new file name so returning visitors see the new one.
+/assets/images/*
+  Cache-Control: public, max-age=604800

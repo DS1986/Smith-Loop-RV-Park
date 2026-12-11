@@ -58,11 +58,11 @@
         }
     </script>
     <link rel="preload" as="image" href="assets/images/og-background-1280.webp" media="(max-width: 1023px)" type="image/webp">
-    <link rel="preload" as="image" href="assets/images/og-background-2560.webp" media="(min-width: 1024px)" type="image/webp">
-    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <!-- The media conditions repeat the hero rules in the stylesheet below: change both together, or the browser downloads two photos. -->
+    <link rel="preload" as="image" href="assets/images/og-background-1920.webp" media="(min-width: 1024px) and (max-width: 1920px) and (max-resolution: 1.49dppx)" type="image/webp">
+    <link rel="preload" as="image" href="assets/images/og-background-2560.webp" media="(min-width: 1921px), (min-width: 1024px) and (min-resolution: 1.5dppx)" type="image/webp">
     <!-- Holds only the Tailwind classes this page uses: after adding a new one, rebuild it (command in README.md). -->
     <link href="assets/css/tailwind.min.css" rel="stylesheet">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
     <style>
         /* ── Color System ── */
         /* Hex fallbacks for browsers without OKLCH support (Safari <15.4, Chrome <111, Samsung Internet <23) */
@@ -93,6 +93,7 @@
             --border-warm:         #e5dfd6;
             --border-navy:         #2a4568;
             --focus-ring:          var(--navy-deep);
+            --border-field:        #6b82a3;
         }
 
         /* OKLCH overrides for modern browsers — perceptually uniform, tinted neutrals */
@@ -122,6 +123,7 @@
                 --footer-text:         oklch(72% 0.018 255);
                 --border-warm:         oklch(91% 0.010 80);
                 --border-navy:         oklch(34% 0.050 250);
+                --border-field:        oklch(60% 0.055 250);
             }
         }
 
@@ -137,6 +139,8 @@
         .icon-tile {
             background-color: var(--navy-deep);
         }
+        /* Inline SVG icons size from font-size and take the text colour, as the icon font did */
+        .icon { display: inline-block; flex-shrink: 0; width: 1.25em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
 
         .text-campground-dark { color: var(--text-primary); }
         .text-highlight { color: var(--coral); }
@@ -153,7 +157,6 @@
         .text-footer-muted { color: var(--footer-text); }
         .text-gray-dark { color: var(--text-body); }
 
-        .border-campground-accent { border-color: var(--orange); }
         .border-nav { border-color: var(--nav-border); }
 
         .hover\:text-campground-accent:hover { color: var(--orange); }
@@ -269,10 +272,14 @@
         }
         @media (min-width: 1024px) {
             .hero-editorial__bg {
-                background-image: url('assets/images/og-background-2560.webp');
+                background-image: url('assets/images/og-background-1920.webp');
                 background-position: 84% 36%;
             }
             .hero-editorial__layout { max-width: min(40rem, 46vw); }
+        }
+        /* The 2560px photo only where its pixels show: very wide windows and high-density desktop screens */
+        @media (min-width: 1921px), (min-width: 1024px) and (min-resolution: 1.5dppx) {
+            .hero-editorial__bg { background-image: url('assets/images/og-background-2560.webp'); }
         }
         @media (max-width: 479px) {
             .hero-editorial__actions { flex-direction: column; }
@@ -412,14 +419,6 @@
                 text-size-adjust: 100%;
             }
             .faq-question { font-size: 1rem; }
-            .pricing-effective { font-size: 0.875rem; }
-            .pricing-savings { font-size: 0.75rem; }
-            .pricing-lead { font-size: 1rem; }
-            .pricing-price { font-size: 2.25rem; }
-            .pricing-monthly-from { font-size: 0.75rem; }
-            .pricing-price-unit { font-size: 1rem; }
-            .pricing-card-badge span { font-size: 0.75rem; }
-            .pricing-disclaimer { font-size: 0.8125rem; }
             .hero-editorial__copy h1 { font-size: 1.875rem !important; }
             .hero-editorial__subtitle { font-size: 1rem !important; }
             section h2.text-3xl { font-size: 1.875rem !important; }
@@ -444,6 +443,7 @@
             .hero-editorial__copy > :nth-child(3), [data-reveal]:nth-child(3) { --d: 240ms; }
             .hero-editorial__copy > :nth-child(4), [data-reveal]:nth-child(4) { --d: 360ms; }
             .hero-editorial__copy > :nth-child(5), [data-reveal]:nth-child(5) { --d: 480ms; }
+            [data-reveal]:nth-child(6) { --d: 600ms; }
             .hero-editorial__copy > * { animation: rise 0.9s cubic-bezier(0.22, 1, 0.36, 1) calc(150ms + var(--d, 0ms)) backwards; }
             .hero-editorial__copy > h1 { animation-name: blur-rise; animation-duration: 1.1s; }
             .hero-editorial__bg { animation: settle 1.8s cubic-bezier(0.22, 1, 0.36, 1) backwards; }
@@ -481,7 +481,7 @@
             width: 100%;
             padding: 0.75rem 1rem;
             border-radius: 0.5rem;
-            border: 1px solid var(--border-navy);
+            border: 1px solid var(--border-field);
             background-color: var(--navy-deep);
             color: var(--white);
             font-family: inherit;
@@ -535,7 +535,12 @@
         .min-h-400 { min-height: 400px; }
         .border-top-subtle { border-top: 1px solid rgba(254, 254, 254, 0.08); border-top: 1px solid oklch(99% 0.004 80 / 0.08); }
         .bg-footer { background-color: var(--footer-bg); }
-        .pricing-featured { box-shadow: 0 0 0 3px var(--orange), 0 12px 40px rgba(12, 18, 44, 0.15); box-shadow: 0 0 0 3px var(--orange), 0 12px 40px oklch(6% 0.02 250 / 0.15); }
+        /* Touch screens get 44px-tall footer links; with a mouse the tighter list stays */
+        @media (pointer: coarse) {
+            .bg-footer li > a { display: block; padding-block: 0.75rem; }
+        }
+        /* The lone social icon: padding grows the target, the negative margin keeps the layout */
+        .bg-footer a[aria-label] { display: inline-block; padding: 0.75rem; margin: -0.75rem; }
         .pricing-includes { background-color: var(--navy-light); border: 1px solid var(--border-navy); border-radius: 0.75rem; padding: 1.5rem 1.25rem; }
         .pricing-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22); box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.22); }
         .pricing-card-body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.25rem, 4vw, 2rem); }
@@ -549,9 +554,7 @@
             opacity: 0.82;
             box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.12);
         }
-        .pricing-card--unavailable .pricing-card-header { border-color: var(--text-muted); }
-        .pricing-card--unavailable .pricing-price,
-        .pricing-card--unavailable .pricing-effective { color: var(--text-muted); }
+        .pricing-card--unavailable .pricing-price { color: var(--text-muted); }
         .pricing-cta--disabled {
             display: block;
             width: 100%;
@@ -569,8 +572,8 @@
             user-select: none;
         }
         .pricing-card-notes { text-align: left; }
-        .pricing-effective { color: var(--coral-on-light); font-weight: 700; font-size: clamp(0.8125rem, 2.5vw, 0.9375rem); }
-        .pricing-savings { display: inline-block; background-color: var(--accent-soft-coral); color: var(--coral-on-light); font-size: clamp(0.6875rem, 2vw, 0.75rem); font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; border-radius: 9999px; margin-top: 0.5rem; max-width: 100%; text-align: center; line-height: 1.35; text-wrap: balance; }
+        .pricing-effective { color: var(--coral-on-light); font-weight: 700; font-size: clamp(0.875rem, 2.5vw, 0.9375rem); }
+        .pricing-savings { display: inline-block; background-color: var(--accent-soft-coral); color: var(--coral-on-light); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; border-radius: 9999px; margin-top: 0.5rem; max-width: 100%; text-align: center; line-height: 1.35; text-wrap: balance; }
         .pricing-lead { font-size: clamp(1rem, 2.5vw, 1.125rem); text-wrap: balance; }
         .pricing-includes-list {
             display: grid;
@@ -615,8 +618,8 @@
         .pricing-monthly-tier__label { font-weight: 600; color: var(--text-primary); }
         .pricing-monthly-tier__price { font-weight: 800; color: var(--text-primary); white-space: nowrap; }
         .pricing-price-unit { font-size: clamp(1rem, 3vw, 1.125rem); color: var(--text-body); }
-        .pricing-card-header { padding: 1rem 1.25rem; }
-        .pricing-card-badge span { font-size: clamp(0.625rem, 2.2vw, 0.75rem); line-height: 1.3; padding: 0 0.75rem; text-wrap: balance; }
+        .pricing-card-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border-warm); }
+        .pricing-card-badge span { font-size: 0.75rem; line-height: 1.3; padding: 0 0.75rem; text-wrap: balance; }
         .pricing-cta { padding: 0.75rem 1rem; font-size: 0.8125rem; letter-spacing: 0.04em; line-height: 1.35; white-space: normal; }
         .pricing-disclaimer { font-size: clamp(0.8125rem, 2vw, 0.875rem); text-wrap: balance; padding-inline: 0.5rem; color: var(--text-on-dark-muted); }
         .pricing-disclaimer a { color: var(--orange); font-weight: 600; }
@@ -651,11 +654,7 @@
             .pricing-cta { font-size: 0.875rem; padding: 0.875rem 1.25rem; }
         }
         @media (min-width: 1024px) and (max-width: 1279px) {
-            .pricing-cta--long { font-size: 0.6875rem; padding: 0.75rem 0.625rem; letter-spacing: 0.03em; }
             .pricing-card-notes { font-size: 0.8125rem; }
-        }
-        @media (min-width: 1280px) {
-            .pricing-cta--long { font-size: 0.8125rem; }
         }
         /* ── Focus states ── */
         /* The ring is navy on light surfaces (amber on white is only 2.5:1) and amber on dark ones. White pricing cards sit inside a dark section, so they switch back. */
@@ -675,6 +674,35 @@
     </noscript>
 </head>
 <body class="bg-campground-light pt-20">
+    <!-- Icons: Font Awesome Free 6.0.0 by @fontawesome, https://fontawesome.com, license https://fontawesome.com/license/free (icons: CC BY 4.0). Used as <svg class="icon"><use href="#i-name"/></svg>. -->
+    <svg class="hidden" width="0" height="0" aria-hidden="true">
+        <symbol id="i-bars" viewBox="0 0 448 512"><path d="M0 96C0 78.33 14.33 64 32 64H416C433.7 64 448 78.33 448 96C448 113.7 433.7 128 416 128H32C14.33 128 0 113.7 0 96zM0 256C0 238.3 14.33 224 32 224H416C433.7 224 448 238.3 448 256C448 273.7 433.7 288 416 288H32C14.33 288 0 273.7 0 256zM416 448H32C14.33 448 0 433.7 0 416C0 398.3 14.33 384 32 384H416C433.7 384 448 398.3 448 416C448 433.7 433.7 448 416 448z"/></symbol>
+        <symbol id="i-bed" viewBox="0 0 640 512"><path d="M176 288C220.1 288 256 252.1 256 208S220.1 128 176 128S96 163.9 96 208S131.9 288 176 288zM544 128H304C295.2 128 288 135.2 288 144V320H64V48C64 39.16 56.84 32 48 32h-32C7.163 32 0 39.16 0 48v416C0 472.8 7.163 480 16 480h32C56.84 480 64 472.8 64 464V416h512v48c0 8.837 7.163 16 16 16h32c8.837 0 16-7.163 16-16V224C640 170.1 597 128 544 128z"/></symbol>
+        <symbol id="i-bolt" viewBox="0 0 384 512"><path d="M240.5 224H352C365.3 224 377.3 232.3 381.1 244.7C386.6 257.2 383.1 271.3 373.1 280.1L117.1 504.1C105.8 513.9 89.27 514.7 77.19 505.9C65.1 497.1 60.7 481.1 66.59 467.4L143.5 288H31.1C18.67 288 6.733 279.7 2.044 267.3C-2.645 254.8 .8944 240.7 10.93 231.9L266.9 7.918C278.2-1.92 294.7-2.669 306.8 6.114C318.9 14.9 323.3 30.87 317.4 44.61L240.5 224z"/></symbol>
+        <symbol id="i-calendar-check" viewBox="0 0 448 512"><path d="M160 32V64H288V32C288 14.33 302.3 0 320 0C337.7 0 352 14.33 352 32V64H400C426.5 64 448 85.49 448 112V160H0V112C0 85.49 21.49 64 48 64H96V32C96 14.33 110.3 0 128 0C145.7 0 160 14.33 160 32zM0 192H448V464C448 490.5 426.5 512 400 512H48C21.49 512 0 490.5 0 464V192zM328.1 304.1C338.3 295.6 338.3 280.4 328.1 271C319.6 261.7 304.4 261.7 295 271L200 366.1L152.1 319C143.6 309.7 128.4 309.7 119 319C109.7 328.4 109.7 343.6 119 352.1L183 416.1C192.4 426.3 207.6 426.3 216.1 416.1L328.1 304.1z"/></symbol>
+        <symbol id="i-car" viewBox="0 0 512 512"><path d="M39.61 196.8L74.8 96.29C88.27 57.78 124.6 32 165.4 32H346.6C387.4 32 423.7 57.78 437.2 96.29L472.4 196.8C495.6 206.4 512 229.3 512 256V448C512 465.7 497.7 480 480 480H448C430.3 480 416 465.7 416 448V400H96V448C96 465.7 81.67 480 64 480H32C14.33 480 0 465.7 0 448V256C0 229.3 16.36 206.4 39.61 196.8V196.8zM109.1 192H402.9L376.8 117.4C372.3 104.6 360.2 96 346.6 96H165.4C151.8 96 139.7 104.6 135.2 117.4L109.1 192zM96 256C78.33 256 64 270.3 64 288C64 305.7 78.33 320 96 320C113.7 320 128 305.7 128 288C128 270.3 113.7 256 96 256zM416 320C433.7 320 448 305.7 448 288C448 270.3 433.7 256 416 256C398.3 256 384 270.3 384 288C384 305.7 398.3 320 416 320z"/></symbol>
+        <symbol id="i-check" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"/></symbol>
+        <symbol id="i-chevron-down" viewBox="0 0 448 512"><path d="M224 416c-8.188 0-16.38-3.125-22.62-9.375l-192-192c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L224 338.8l169.4-169.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-192 192C240.4 412.9 232.2 416 224 416z"/></symbol>
+        <symbol id="i-circle-info" viewBox="0 0 512 512"><path d="M256 0C114.6 0 0 114.6 0 256s114.6 256 256 256s256-114.6 256-256S397.4 0 256 0zM256 128c17.67 0 32 14.33 32 32c0 17.67-14.33 32-32 32S224 177.7 224 160C224 142.3 238.3 128 256 128zM296 384h-80C202.8 384 192 373.3 192 360s10.75-24 24-24h16v-64H224c-13.25 0-24-10.75-24-24S210.8 224 224 224h32c13.25 0 24 10.75 24 24v88h16c13.25 0 24 10.75 24 24S309.3 384 296 384z"/></symbol>
+        <symbol id="i-clock" viewBox="0 0 512 512"><path d="M256 512C114.6 512 0 397.4 0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512zM232 256C232 264 236 271.5 242.7 275.1L338.7 339.1C349.7 347.3 364.6 344.3 371.1 333.3C379.3 322.3 376.3 307.4 365.3 300L280 243.2V120C280 106.7 269.3 96 255.1 96C242.7 96 231.1 106.7 231.1 120L232 256z"/></symbol>
+        <symbol id="i-facebook" viewBox="0 0 512 512"><path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/></symbol>
+        <symbol id="i-house" viewBox="0 0 576 512"><path d="M575.8 255.5C575.8 273.5 560.8 287.6 543.8 287.6H511.8L512.5 447.7C512.5 450.5 512.3 453.1 512 455.8V472C512 494.1 494.1 512 472 512H456C454.9 512 453.8 511.1 452.7 511.9C451.3 511.1 449.9 512 448.5 512H392C369.9 512 352 494.1 352 472V384C352 366.3 337.7 352 320 352H256C238.3 352 224 366.3 224 384V472C224 494.1 206.1 512 184 512H128.1C126.6 512 125.1 511.9 123.6 511.8C122.4 511.9 121.2 512 120 512H104C81.91 512 64 494.1 64 472V360C64 359.1 64.03 358.1 64.09 357.2V287.6H32.05C14.02 287.6 0 273.5 0 255.5C0 246.5 3.004 238.5 10.01 231.5L266.4 8.016C273.4 1.002 281.4 0 288.4 0C295.4 0 303.4 2.004 309.5 7.014L564.8 231.5C572.8 238.5 576.9 246.5 575.8 255.5L575.8 255.5z"/></symbol>
+        <symbol id="i-location-dot" viewBox="0 0 384 512"><path d="M168.3 499.2C116.1 435 0 279.4 0 192C0 85.96 85.96 0 192 0C298 0 384 85.96 384 192C384 279.4 267 435 215.7 499.2C203.4 514.5 180.6 514.5 168.3 499.2H168.3zM192 256C227.3 256 256 227.3 256 192C256 156.7 227.3 128 192 128C156.7 128 128 156.7 128 192C128 227.3 156.7 256 192 256z"/></symbol>
+        <symbol id="i-moon" viewBox="0 0 512 512"><path d="M32 256c0-123.8 100.3-224 223.8-224c11.36 0 29.7 1.668 40.9 3.746c9.616 1.777 11.75 14.63 3.279 19.44C245 86.5 211.2 144.6 211.2 207.8c0 109.7 99.71 193 208.3 172.3c9.561-1.805 16.28 9.324 10.11 16.95C387.9 448.6 324.8 480 255.8 480C132.1 480 32 379.6 32 256z"/></symbol>
+        <symbol id="i-paw" viewBox="0 0 512 512"><path d="M256 224c-79.37 0-191.1 122.7-191.1 200.2C64.02 459.1 90.76 480 135.8 480C184.6 480 216.9 454.9 256 454.9C295.5 454.9 327.9 480 376.2 480c44.1 0 71.74-20.88 71.74-55.75C447.1 346.8 335.4 224 256 224zM108.8 211.4c-10.37-34.62-42.5-57.12-71.62-50.12S-7.104 202 3.27 236.6C13.64 271.3 45.77 293.8 74.89 286.8S119.1 246 108.8 211.4zM193.5 190.6c30.87-8.125 46.37-49.1 34.5-93.37s-46.5-71.1-77.49-63.87c-30.87 8.125-46.37 49.1-34.5 93.37C127.9 170.1 162.5 198.8 193.5 190.6zM474.9 161.3c-29.12-6.1-61.25 15.5-71.62 50.12c-10.37 34.63 4.75 68.37 33.87 75.37c29.12 6.1 61.12-15.5 71.62-50.12C519.1 202 503.1 168.3 474.9 161.3zM318.5 190.6c30.1 8.125 65.62-20.5 77.49-63.87c11.87-43.37-3.625-85.25-34.5-93.37c-30.1-8.125-65.62 20.5-77.49 63.87C272.1 140.6 287.6 182.5 318.5 190.6z"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 512 512"><path d="M511.2 387l-23.25 100.8c-3.266 14.25-15.79 24.22-30.46 24.22C205.2 512 0 306.8 0 54.5c0-14.66 9.969-27.2 24.22-30.45l100.8-23.25C139.7-2.602 154.7 5.018 160.8 18.92l46.52 108.5c5.438 12.78 1.77 27.67-8.98 36.45L144.5 207.1c33.98 69.22 90.26 125.5 159.5 159.5l44.08-53.8c8.688-10.78 23.69-14.51 36.47-8.975l108.5 46.51C506.1 357.2 514.6 372.4 511.2 387z"/></symbol>
+        <symbol id="i-plug" viewBox="0 0 384 512"><path d="M320 32c0-17.62-14.38-32-32-32s-32 14.38-32 32v96h64V32zM368 159.1h-352c-8.875 0-16 7.125-16 16v32c0 8.875 7.125 16 16 16H32V256c0 76 53.5 141.6 128 156.8V512h64v-99.25C298.5 397.6 352 332 352 256V223.1h16c8.875 0 16-7.125 16-16v-32C384 167.1 376.9 159.1 368 159.1zM128 32c0-17.62-14.38-32-32-32S64 14.38 64 32v96h64V32z"/></symbol>
+        <symbol id="i-route" viewBox="0 0 512 512"><path d="M320 256C302.3 256 288 270.3 288 288C288 305.7 302.3 320 320 320H416C469 320 512 362.1 512 416C512 469 469 512 416 512H139.6C148.3 502.1 158.9 489.4 169.6 475.2C175.9 466.8 182.4 457.6 188.6 448H416C433.7 448 448 433.7 448 416C448 398.3 433.7 384 416 384H320C266.1 384 223.1 341 223.1 288C223.1 234.1 266.1 192 320 192H362.1C340.2 161.5 320 125.4 320 96C320 42.98 362.1 0 416 0C469 0 512 42.98 512 96C512 160 416 256 416 256H320zM416 128C433.7 128 448 113.7 448 96C448 78.33 433.7 64 416 64C398.3 64 384 78.33 384 96C384 113.7 398.3 128 416 128zM118.3 487.8C118.1 488 117.9 488.2 117.7 488.4C113.4 493.4 109.5 497.7 106.3 501.2C105.9 501.6 105.5 502 105.2 502.4C99.5 508.5 96 512 96 512C96 512 0 416 0 352C0 298.1 42.98 255.1 96 255.1C149 255.1 192 298.1 192 352C192 381.4 171.8 417.5 149.9 448C138.1 463.2 127.7 476.9 118.3 487.8L118.3 487.8zM95.1 384C113.7 384 127.1 369.7 127.1 352C127.1 334.3 113.7 320 95.1 320C78.33 320 63.1 334.3 63.1 352C63.1 369.7 78.33 384 95.1 384z"/></symbol>
+        <symbol id="i-shower" viewBox="0 0 512 512"><path d="M288 384c-17.67 0-32 14.33-32 32c0 17.67 14.33 32 32 32s32-14.33 32-32C320 398.3 305.7 384 288 384zM416 256c-17.67 0-32 14.33-32 32c0 17.67 14.33 32 32 32s32-14.33 32-32C448 270.3 433.7 256 416 256zM480 192c-17.67 0-32 14.33-32 32c0 17.67 14.33 32 32 32s32-14.33 32-32C512 206.3 497.7 192 480 192zM288 320c0-17.67-14.33-32-32-32s-32 14.33-32 32c0 17.67 14.33 32 32 32S288 337.7 288 320zM320 224c-17.67 0-32 14.33-32 32c0 17.67 14.33 32 32 32s32-14.33 32-32C352 238.3 337.7 224 320 224zM384 224c17.67 0 32-14.33 32-32c0-17.67-14.33-32-32-32s-32 14.33-32 32C352 209.7 366.3 224 384 224zM352 320c-17.67 0-32 14.33-32 32c0 17.67 14.33 32 32 32s32-14.33 32-32C384 334.3 369.7 320 352 320zM347.3 91.31l-11.31-11.31c-6.248-6.248-16.38-6.248-22.63 0l-6.631 6.631c-35.15-26.29-81.81-29.16-119.6-8.779L170.5 61.25C132.2 22.95 63.65 18.33 21.98 71.16C7.027 90.11 0 114.3 0 138.4V464C0 472.8 7.164 480 16 480h32C56.84 480 64 472.8 64 464V131.9c0-19.78 16.09-35.87 35.88-35.87c9.438 0 18.69 3.828 25.38 10.5l16.61 16.61C121.5 160.9 124.3 207.6 150.6 242.7L144 249.4c-6.248 6.248-6.248 16.38 0 22.63l11.31 11.31c6.248 6.25 16.38 6.25 22.63 0l169.4-169.4C353.6 107.7 353.6 97.56 347.3 91.31z"/></symbol>
+        <symbol id="i-star" viewBox="0 0 576 512"><path d="M381.2 150.3L524.9 171.5C536.8 173.2 546.8 181.6 550.6 193.1C554.4 204.7 551.3 217.3 542.7 225.9L438.5 328.1L463.1 474.7C465.1 486.7 460.2 498.9 450.2 506C440.3 513.1 427.2 514 416.5 508.3L288.1 439.8L159.8 508.3C149 514 135.9 513.1 126 506C116.1 498.9 111.1 486.7 113.2 474.7L137.8 328.1L33.58 225.9C24.97 217.3 21.91 204.7 25.69 193.1C29.46 181.6 39.43 173.2 51.42 171.5L195 150.3L259.4 17.97C264.7 6.954 275.9-.0391 288.1-.0391C300.4-.0391 311.6 6.954 316.9 17.97L381.2 150.3z"/></symbol>
+        <symbol id="i-star-outline" viewBox="0 0 576 512"><path d="M287.9 0C297.1 0 305.5 5.25 309.5 13.52L378.1 154.8L531.4 177.5C540.4 178.8 547.8 185.1 550.7 193.7C553.5 202.4 551.2 211.9 544.8 218.2L433.6 328.4L459.9 483.9C461.4 492.9 457.7 502.1 450.2 507.4C442.8 512.7 432.1 513.4 424.9 509.1L287.9 435.9L150.1 509.1C142.9 513.4 133.1 512.7 125.6 507.4C118.2 502.1 114.5 492.9 115.1 483.9L142.2 328.4L31.11 218.2C24.65 211.9 22.36 202.4 25.2 193.7C28.03 185.1 35.5 178.8 44.49 177.5L197.7 154.8L266.3 13.52C270.4 5.249 278.7 0 287.9 0L287.9 0zM287.9 78.95L235.4 187.2C231.9 194.3 225.1 199.3 217.3 200.5L98.98 217.9L184.9 303C190.4 308.5 192.9 316.4 191.6 324.1L171.4 443.7L276.6 387.5C283.7 383.7 292.2 383.7 299.2 387.5L404.4 443.7L384.2 324.1C382.9 316.4 385.5 308.5 391 303L476.9 217.9L358.6 200.5C350.7 199.3 343.9 194.3 340.5 187.2L287.9 78.95z"/></symbol>
+        <symbol id="i-tree" viewBox="0 0 448 512"><path d="M413.8 447.1L256 448l0 31.99C256 497.7 241.8 512 224.1 512c-17.67 0-32.1-14.32-32.1-31.99l0-31.99l-158.9-.0099c-28.5 0-43.69-34.49-24.69-56.4l68.98-79.59H62.22c-25.41 0-39.15-29.8-22.67-49.13l60.41-70.85H89.21c-21.28 0-32.87-22.5-19.28-37.31l134.8-146.5c10.4-11.3 28.22-11.3 38.62-.0033l134.9 146.5c13.62 14.81 2.001 37.31-19.28 37.31h-10.77l60.35 70.86c16.46 19.34 2.716 49.12-22.68 49.12h-15.2l68.98 79.59C458.7 413.7 443.1 447.1 413.8 447.1z"/></symbol>
+        <symbol id="i-tv" viewBox="0 0 640 512"><path d="M512 448H127.1C110.3 448 96 462.3 96 479.1S110.3 512 127.1 512h384C529.7 512 544 497.7 544 480S529.7 448 512 448zM592 0h-544C21.5 0 0 21.5 0 48v320C0 394.5 21.5 416 48 416h544c26.5 0 48-21.5 48-48v-320C640 21.5 618.5 0 592 0zM576 352H64v-288h512V352z"/></symbol>
+        <symbol id="i-utensils" viewBox="0 0 448 512"><path d="M221.6 148.7C224.7 161.3 224.8 174.5 222.1 187.2C219.3 199.1 213.6 211.9 205.6 222.1C191.1 238.6 173 249.1 151.1 254.1V472C151.1 482.6 147.8 492.8 140.3 500.3C132.8 507.8 122.6 512 111.1 512C101.4 512 91.22 507.8 83.71 500.3C76.21 492.8 71.1 482.6 71.1 472V254.1C50.96 250.1 31.96 238.9 18.3 222.4C10.19 212.2 4.529 200.3 1.755 187.5C-1.019 174.7-.8315 161.5 2.303 148.8L32.51 12.45C33.36 8.598 35.61 5.197 38.82 2.9C42.02 .602 45.97-.4297 49.89 .0026C53.82 .4302 57.46 2.303 60.1 5.259C62.74 8.214 64.18 12.04 64.16 16V160H81.53L98.62 11.91C99.02 8.635 100.6 5.621 103.1 3.434C105.5 1.248 108.7 .0401 111.1 .0401C115.3 .0401 118.5 1.248 120.9 3.434C123.4 5.621 124.1 8.635 125.4 11.91L142.5 160H159.1V16C159.1 12.07 161.4 8.268 163.1 5.317C166.6 2.366 170.2 .474 174.1 .0026C178-.4262 181.1 .619 185.2 2.936C188.4 5.253 190.6 8.677 191.5 12.55L221.6 148.7zM448 472C448 482.6 443.8 492.8 436.3 500.3C428.8 507.8 418.6 512 408 512C397.4 512 387.2 507.8 379.7 500.3C372.2 492.8 368 482.6 368 472V352H351.2C342.8 352 334.4 350.3 326.6 347.1C318.9 343.8 311.8 339.1 305.8 333.1C299.9 327.1 295.2 320 291.1 312.2C288.8 304.4 287.2 296 287.2 287.6L287.1 173.8C288 136.9 299.1 100.8 319.8 70.28C340.5 39.71 369.8 16.05 404.1 2.339C408.1 .401 414.2-.3202 419.4 .2391C424.6 .7982 429.6 2.62 433.9 5.546C438.2 8.472 441.8 12.41 444.2 17.03C446.7 21.64 447.1 26.78 448 32V472z"/></symbol>
+        <symbol id="i-wifi" viewBox="0 0 640 512"><path d="M319.1 351.1c-35.35 0-64 28.66-64 64.01s28.66 64.01 64 64.01c35.34 0 64-28.66 64-64.01S355.3 351.1 319.1 351.1zM320 191.1c-70.25 0-137.9 25.6-190.5 72.03C116.3 275.7 115 295.9 126.7 309.2C138.5 322.4 158.7 323.7 171.9 312C212.8 275.9 265.4 256 320 256s107.3 19.88 148.1 56C474.2 317.4 481.8 320 489.3 320c8.844 0 17.66-3.656 24-10.81C525 295.9 523.8 275.7 510.5 264C457.9 217.6 390.3 191.1 320 191.1zM630.2 156.7C546.3 76.28 436.2 32 320 32S93.69 76.28 9.844 156.7c-12.75 12.25-13.16 32.5-.9375 45.25c12.22 12.78 32.47 13.12 45.25 .9375C125.1 133.1 220.4 96 320 96s193.1 37.97 265.8 106.9C592.1 208.8 600 211.8 608 211.8c8.406 0 16.81-3.281 23.09-9.844C643.3 189.2 642.9 168.1 630.2 156.7z"/></symbol>
+        <symbol id="i-xmark" viewBox="0 0 320 512"><path d="M310.6 361.4c12.5 12.5 12.5 32.75 0 45.25C304.4 412.9 296.2 416 288 416s-16.38-3.125-22.62-9.375L160 301.3L54.63 406.6C48.38 412.9 40.19 416 32 416S15.63 412.9 9.375 406.6c-12.5-12.5-12.5-32.75 0-45.25l105.4-105.4L9.375 150.6c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0L160 210.8l105.4-105.4c12.5-12.5 32.75-12.5 45.25 0s12.5 32.75 0 45.25l-105.4 105.4L310.6 361.4z"/></symbol>
+    </svg>
+
     <!-- Skip to Content -->
     <a href="#about" class="skip-link">Skip to content</a>
 
@@ -688,7 +716,7 @@
                 <div class="hidden lg:flex items-center">
                     <a href="#" class="flex items-center space-x-3">
                         <img src="assets/images/smith-loop-rv-park-logo.svg" alt="Smith Loop RV Park Logo" class="nav-logo-desktop" width="72" height="72">
-                        <div>
+                        <div class="whitespace-nowrap">
                             <p class="text-xl lg:text-2xl font-bold text-campground-dark">Smith Loop RV Park</p>
                             <p class="text-xs text-highlight-readable font-semibold uppercase tracking-wider">Your Home Away From Home</p>
                         </div>
@@ -698,21 +726,20 @@
                 <!-- Desktop Navigation -->
                 <div class="hidden lg:flex items-center space-x-5 xl:space-x-7">
                     <a href="#about" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">About</a>
-                    <a href="#amenities" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Amenities</a>
                     <a href="#pricing" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Rates</a>
                     <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
                     <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
                     <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider shadow-md hover:shadow-lg">
+                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md hover:shadow-lg">
                         Call to Book
                     </a>
                 </div>
 
                 <!-- Mobile menu button -->
                 <div class="absolute right-0 flex items-center lg:hidden">
-                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-2 rounded-md text-nav hover:text-campground-accent hover:bg-nav-hover transition duration-300" aria-expanded="false" aria-controls="mobileMenu">
+                    <button type="button" onclick="toggleMobileMenu()" class="inline-flex items-center justify-center p-3 rounded-md text-nav hover:text-campground-accent hover:bg-nav-hover transition duration-300" aria-expanded="false" aria-controls="mobileMenu">
                         <span class="sr-only">Open main menu</span>
-                        <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
+                        <svg class="icon text-2xl" aria-hidden="true"><use href="#i-bars"/></svg>
                     </button>
                 </div>
             </div>
@@ -728,12 +755,11 @@
         <!-- Mobile menu -->
         <div id="mobileMenu" class="hidden lg:hidden bg-white border-t border-nav">
             <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
-                <a href="#about" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">About</a>
-                <a href="#amenities" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Amenities</a>
-                <a href="#pricing" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Rates</a>
-                <a href="#rental" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
-                <a href="#attractions" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
-                <a href="#contact" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-2 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Contact</a>
+                <a href="#about" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">About</a>
+                <a href="#pricing" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Rates</a>
+                <a href="#rental" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
+                <a href="#attractions" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
+                <a href="#contact" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Contact</a>
                 <a href="tel:501-732-9535" class="bg-campground-accent hover:opacity-90 text-campground-dark block px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wider text-center transition duration-300 mt-4">
                     Call to Book
                 </a>
@@ -770,89 +796,72 @@
     <!-- ════════════════════════════════════════ -->
     <!-- About Section                           -->
     <!-- ════════════════════════════════════════ -->
-    <section id="about" class="py-20 bg-campground-light">
+    <section id="about" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">About Our Park</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Located in the heart of Arkansas, Smith Loop RV Park provides a peaceful retreat for travelers and long-term guests alike. Our friendly atmosphere makes us the perfect choice for your next adventure, whether you're passing through or putting down roots.</p>
             </div>
 
-            <div class="grid md:grid-cols-3 gap-12">
-                <div class="text-center" data-reveal>
-                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-campground text-highlight-readable text-2xl" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Full Hookups</h3>
-                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
-                </div>
-
-                <div class="text-center" data-reveal>
-                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-wifi text-highlight-readable text-2xl" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Free WiFi</h3>
-                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
-                </div>
-
-                <div class="text-center" data-reveal>
-                    <div class="icon-tile w-20 h-20 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                        <i class="fas fa-tree text-highlight-readable text-2xl" aria-hidden="true"></i>
-                    </div>
-                    <h3 class="text-xl font-bold mb-3 text-campground-dark">Natural Setting</h3>
-                    <p class="text-gray-dark leading-relaxed max-w-xs mx-auto">Mature trees, open skies, and the quiet pace that brought you to Arkansas in the first place.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ════════════════════════════════════════ -->
-    <!-- Amenities Section                       -->
-    <!-- ════════════════════════════════════════ -->
-    <section id="amenities" class="py-16 bg-white">
-        <div class="max-w-7xl mx-auto px-4">
-            <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Park Amenities</h2>
-                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need. Nothing you don't.</p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8 max-w-3xl mx-auto">
+            <!-- id kept so older links to #amenities still land on this list -->
+            <div id="amenities" class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
                 <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-plug text-highlight-readable text-lg" aria-hidden="true"></i>
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-plug"/></svg>
                     </div>
                     <div>
-                        <h3 class="font-bold text-campground-dark text-lg mb-1">30/50 Amp Service</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Full electrical hookups for all RV sizes</p>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">Full Hookups</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-car text-highlight-readable text-lg" aria-hidden="true"></i>
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-wifi"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">Free WiFi</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-5" data-reveal>
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-tree"/></svg>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-campground-dark text-lg mb-1">Natural Setting</h3>
+                        <p class="text-gray-dark text-sm leading-relaxed">Mature trees, open skies, and the quiet pace that brought you to Arkansas in the first place.</p>
+                    </div>
+                </div>
+
+                <div class="flex items-start gap-5" data-reveal>
+                    <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-car"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Ample Parking</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Space for your tow vehicle, trailer, and gear</p>
+                        <p class="text-gray-dark text-sm leading-relaxed">Space for your tow vehicle, trailer, and gear.</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-paw text-highlight-readable text-lg" aria-hidden="true"></i>
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-paw"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Pet Friendly</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Well-behaved pets welcome throughout the park</p>
+                        <p class="text-gray-dark text-sm leading-relaxed">Well-behaved pets welcome throughout the park.</p>
                     </div>
                 </div>
 
                 <div class="flex items-start gap-5" data-reveal>
                     <div class="flex-shrink-0 icon-tile w-12 h-12 rounded-xl flex items-center justify-center">
-                        <i class="fas fa-clock text-highlight-readable text-lg" aria-hidden="true"></i>
+                        <svg class="icon text-highlight-readable text-lg" aria-hidden="true"><use href="#i-clock"/></svg>
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">24/7 Access</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Arrive and depart on your own schedule</p>
+                        <p class="text-gray-dark text-sm leading-relaxed">Arrive and depart on your own schedule.</p>
                     </div>
                 </div>
             </div>
@@ -892,15 +901,15 @@
                 <p class="text-center text-white font-bold text-sm uppercase tracking-widest mb-4 sm:mb-5">Every Site Includes</p>
                 <ul class="pricing-includes-list text-sm text-on-dark-muted">
                     <li class="flex items-center">
-                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        <svg class="icon text-highlight mr-2 flex-shrink-0" aria-hidden="true"><use href="#i-check"/></svg>
                         Full Hookups
                     </li>
                     <li class="flex items-center">
-                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        <svg class="icon text-highlight mr-2 flex-shrink-0" aria-hidden="true"><use href="#i-check"/></svg>
                         30/50 Amp
                     </li>
                     <li class="flex items-center">
-                        <i class="fas fa-check text-highlight mr-2 flex-shrink-0" aria-hidden="true"></i>
+                        <svg class="icon text-highlight mr-2 flex-shrink-0" aria-hidden="true"><use href="#i-check"/></svg>
                         WiFi Included
                     </li>
                 </ul>
@@ -908,11 +917,11 @@
 
             <div class="pricing-grid" data-reveal>
                 <!-- Monthly — Best Value (shown first on mobile) -->
-                <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card pricing-featured">
+                <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card">
                     <div class="pricing-card-badge bg-campground-accent text-campground-dark">
                         <span class="font-bold uppercase tracking-widest">Best Value</span>
                     </div>
-                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                    <div class="pricing-card-header text-center bg-campground-light">
                         <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Monthly</h3>
                     </div>
                     <div class="pricing-card-body text-center">
@@ -937,20 +946,20 @@
                         </div>
                         <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
                             <li class="flex items-start">
-                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-bolt"/></svg>
                                 Electric included
                             </li>
                             <li class="flex items-start">
-                                <i class="fas fa-calendar-check text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-calendar-check"/></svg>
                                 Ideal for extended stays &amp; seasonal guests
                             </li>
                             <li class="flex items-start">
-                                <i class="fas fa-info-circle text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-circle-info"/></svg>
                                 Subject to availability
                             </li>
                         </ul>
                         <div class="pricing-card-footer">
-                            <a href="tel:501-732-9535" class="btn-primary pricing-cta pricing-cta--long block w-full">Call To Reserve</a>
+                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call to Reserve</a>
                         </div>
                     </div>
                 </div>
@@ -960,7 +969,7 @@
                     <div class="pricing-card-badge pricing-card-badge--unavailable">
                         <span class="font-bold uppercase tracking-widest">Currently Unavailable</span>
                     </div>
-                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                    <div class="pricing-card-header text-center bg-campground-light">
                         <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Nightly</h3>
                     </div>
                     <div class="pricing-card-body text-center">
@@ -969,15 +978,14 @@
                                 <span class="pricing-price">$60</span>
                                 <span class="pricing-price-unit">/night</span>
                             </div>
-                            <p class="pricing-effective mt-2">$60/night</p>
                         </div>
                         <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
                             <li class="flex items-start">
-                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-bolt"/></svg>
                                 Electric included
                             </li>
                             <li class="flex items-start">
-                                <i class="fas fa-moon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-moon"/></svg>
                                 Perfect for short visits &amp; weekend getaways
                             </li>
                         </ul>
@@ -992,7 +1000,7 @@
                     <div class="pricing-card-badge pricing-card-badge--travel">
                         <span class="font-bold uppercase tracking-widest">Popular for Travel</span>
                     </div>
-                    <div class="pricing-card-header text-center border-b-4 border-campground-accent bg-campground-light">
+                    <div class="pricing-card-header text-center bg-campground-light">
                         <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Weekly</h3>
                     </div>
                     <div class="pricing-card-body text-center">
@@ -1002,15 +1010,14 @@
                                 <span class="pricing-price-unit">/week</span>
                             </div>
                             <p class="pricing-effective mt-2">~$36/night</p>
-                            <span class="pricing-savings">Save ~40% vs nightly</span>
                         </div>
                         <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
                             <li class="flex items-start">
-                                <i class="fas fa-bolt text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-bolt"/></svg>
                                 Electric included
                             </li>
                             <li class="flex items-start">
-                                <i class="fas fa-route text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"></i>
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-route"/></svg>
                                 Great for road trips &amp; week-long stays
                             </li>
                         </ul>
@@ -1045,35 +1052,35 @@
                             <h3 class="text-2xl md:text-3xl font-bold text-campground-dark mb-6">Comfortable Cottage</h3>
                             <div class="space-y-4 mb-6">
                                 <div class="flex items-center">
-                                    <i class="fas fa-bed text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-bed"/></svg>
                                     <span class="text-gray-dark">Sleeps up to 4 guests</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <i class="fas fa-utensils text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-utensils"/></svg>
                                     <span class="text-gray-dark">Full kitchen with appliances</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <i class="fas fa-shower text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-shower"/></svg>
                                     <span class="text-gray-dark">Private bathroom</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <i class="fas fa-tv text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-tv"/></svg>
                                     <span class="text-gray-dark">Entertainment system</span>
                                 </div>
                                 <div class="flex items-center">
-                                    <i class="fas fa-wifi text-highlight-readable text-lg w-8" aria-hidden="true"></i>
+                                    <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-wifi"/></svg>
                                     <span class="text-gray-dark">Free WiFi included</span>
                                 </div>
                             </div>
                             <p class="text-gray-dark mb-8 leading-relaxed text-sm">Perfect for families, couples, or solo travelers looking for a unique camping experience. Our cottage comes fully equipped with everything you need for a comfortable stay.</p>
                             <a href="tel:501-732-9535" class="btn-primary inline-block">
-                                <i class="fas fa-phone mr-2" aria-hidden="true"></i>Call to Book
+                                <svg class="icon mr-2" aria-hidden="true"><use href="#i-phone"/></svg>Call to Book
                             </a>
                         </div>
                         <div class="md:w-1/2 relative min-h-400">
                             <img src="assets/images/cottage-1.webp" alt="Smith Loop RV Park cottage rental" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
                             <div class="absolute top-4 right-4 bg-campground-accent text-campground-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
-                                <i class="fas fa-home mr-1" aria-hidden="true"></i>Cottage Rental
+                                <svg class="icon mr-1" aria-hidden="true"><use href="#i-house"/></svg>Cottage Rental
                             </div>
                         </div>
                     </div>
@@ -1096,7 +1103,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1">
                         <span>What hookups are available at each site?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-1" role="region" aria-labelledby="faq-btn-1">
                         <div class="faq-answer-inner">Every site includes full hookups with water, sewer, and 30/50 amp electrical service.</div>
@@ -1106,7 +1113,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2">
                         <span>Is the park pet friendly?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-2" role="region" aria-labelledby="faq-btn-2">
                         <div class="faq-answer-inner">Yes! We welcome well-behaved pets. Please keep dogs on a leash in common areas and clean up after them.</div>
@@ -1116,7 +1123,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3">
                         <span>What are your check-in and check-out times?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-3" role="region" aria-labelledby="faq-btn-3">
                         <div class="faq-answer-inner">Check-in is at 1:00 PM and check-out is at 11:00 AM. Please contact us if you need to arrange a different time.</div>
@@ -1126,7 +1133,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4">
                         <span>Is electricity included in the monthly rate?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-4" role="region" aria-labelledby="faq-btn-4">
                         <div class="faq-answer-inner">Yes. Monthly rates are $525/month for a single A/C and $550/month for 2 A/Cs, with electric included. Weekly rates include electric. Nightly sites are currently unavailable.</div>
@@ -1136,7 +1143,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-5">
                         <span>Do you have laundry facilities?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-5" role="region" aria-labelledby="faq-btn-5">
                         <div class="faq-answer-inner">Please contact us for current laundry facility availability.</div>
@@ -1146,7 +1153,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-6">
                         <span>How far is the park from Hot Springs?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-6" role="region" aria-labelledby="faq-btn-6">
                         <div class="faq-answer-inner">Hot Springs National Park is approximately 25 miles from Smith Loop RV Park, about a 30-minute drive.</div>
@@ -1156,7 +1163,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-7" aria-expanded="false" aria-controls="faq-7">
                         <span>Can I have visitors at my site?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-7" role="region" aria-labelledby="faq-btn-7">
                         <div class="faq-answer-inner">Guests are welcome to have visitors during the day. Please check with the office regarding overnight visitor policies.</div>
@@ -1166,7 +1173,7 @@
                 <div class="faq-item" data-faq>
                     <button class="faq-question" id="faq-btn-8" aria-expanded="false" aria-controls="faq-8">
                         <span>What is your cancellation policy?</span>
-                        <i class="fas fa-chevron-down faq-chevron" aria-hidden="true"></i>
+                        <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button>
                     <div class="faq-answer" id="faq-8" role="region" aria-labelledby="faq-btn-8">
                         <div class="faq-answer-inner">Please contact us at (501) 732-9535 to discuss cancellations or changes to your reservation.</div>
@@ -1195,7 +1202,7 @@
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Hot Springs National Park</h3>
                         <p class="text-gray-dark text-sm mb-4 leading-relaxed">Experience America's oldest national park, featuring thermal hot springs, historic bathhouses, and scenic mountain trails.</p>
                         <span class="badge-distance">
-                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>25 miles away
+                            <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>25 miles away
                         </span>
                     </div>
                 </div>
@@ -1208,7 +1215,7 @@
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Lake Catherine State Park</h3>
                         <p class="text-gray-dark text-sm mb-4 leading-relaxed">Discover swimming and hiking at this beautiful state park featuring waterfalls, lake activities, and nature trails.</p>
                         <span class="badge-distance">
-                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>15 miles away
+                            <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>15 miles away
                         </span>
                     </div>
                 </div>
@@ -1221,7 +1228,7 @@
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Ouachita River</h3>
                         <p class="text-gray-dark text-sm mb-4 leading-relaxed">Enjoy fishing, kayaking, and canoeing on one of Arkansas's most scenic rivers, perfect for outdoor enthusiasts.</p>
                         <span class="badge-distance">
-                            <i class="fas fa-map-marker-alt mr-2" aria-hidden="true"></i>5 miles away
+                            <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>5 miles away
                         </span>
                     </div>
                 </div>
@@ -1319,11 +1326,11 @@
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <!-- Brand -->
                 <div>
-                    <img src="assets/images/smith-loop-rv-park-logo-round.svg" alt="Smith Loop RV Park" class="h-20 w-20 mb-4" width="80" height="80">
+                    <img src="assets/images/smith-loop-rv-park-logo-round.svg" alt="Smith Loop RV Park" class="h-20 w-20 mb-4" width="80" height="80" loading="lazy">
                     <p class="text-sm text-footer-muted mb-4">Your Home Away From Home in Malvern, Arkansas</p>
                     <div class="flex space-x-4">
                         <a href="https://www.facebook.com/profile.php?id=61573804288960" target="_blank" rel="noopener noreferrer" class="text-footer-muted hover:text-campground-accent transition" aria-label="Smith Loop RV Park on Facebook">
-                            <i class="fab fa-facebook text-xl" aria-hidden="true"></i>
+                            <svg class="icon text-xl" aria-hidden="true"><use href="#i-facebook"/></svg>
                         </a>
                     </div>
                 </div>
@@ -1333,7 +1340,6 @@
                     <h3 class="text-white font-semibold mb-4">Quick Links</h3>
                     <ul class="space-y-2 text-sm">
                         <li><a href="#about" class="hover:text-campground-accent transition">About</a></li>
-                        <li><a href="#amenities" class="hover:text-campground-accent transition">Amenities</a></li>
                         <li><a href="#pricing" class="hover:text-campground-accent transition">Rates</a></li>
                         <li><a href="#rental" class="hover:text-campground-accent transition">Cottage Rental</a></li>
                         <li><a href="#attractions" class="hover:text-campground-accent transition">Nearby Attractions</a></li>
@@ -1427,7 +1433,7 @@
             const stars = Math.max(0, Math.min(5, Math.round(Number(starRating) || 0)));
             let html = '';
             for (let i = 0; i < 5; i += 1) {
-                html += i < stars ? '<i class="fas fa-star" aria-hidden="true"></i>' : '<i class="far fa-star" aria-hidden="true"></i>';
+                html += i < stars ? '<svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>' : '<svg class="icon" aria-hidden="true"><use href="#i-star-outline"/></svg>';
             }
             return html;
         }
@@ -1534,11 +1540,7 @@
             const isHidden = mobileMenu.classList.toggle('hidden');
             if (btn) {
                 btn.setAttribute('aria-expanded', !isHidden);
-                const icon = btn.querySelector('i');
-                if (icon) {
-                    icon.classList.toggle('fa-bars', isHidden);
-                    icon.classList.toggle('fa-times', !isHidden);
-                }
+                btn.querySelector('use').setAttribute('href', isHidden ? '#i-bars' : '#i-xmark');
             }
         }
 
