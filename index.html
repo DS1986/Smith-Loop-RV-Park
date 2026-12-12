@@ -163,7 +163,7 @@
         /* scroll-padding keeps anchor targets and keyboard focus clear of the fixed 5rem nav */
         html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
         body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.125rem; color: var(--text-body); }
-        h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }
+        h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); overflow-wrap: break-word; }
 
         /* ── Skip to Content (Accessibility) ── */
         .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--navy-deep); padding: 12px 24px; border-radius: 0 0 8px 8px; font-weight: 700; z-index: 100; transition: top 0.2s; }
@@ -323,12 +323,20 @@
         /* Upright tablets crop the photo to a tall slice: pull the RV right so the copy sits on the dark field, as on desktop */
         @media (min-width: 640px) and (max-width: 1023px) {
             .hero-editorial__bg { background-position: 50% 34%; }
+            /* keeps the last words of each line off the lit side of the RV */
+            .hero-editorial__subtitle { max-width: 30ch; }
+        }
+        /* Phones held sideways: tighten the hero so the call button is on the first screen */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero-editorial { padding-block: 2rem 1.5rem; }
+            .hero-editorial__copy h1 { font-size: 1.875rem; }
+            .hero-editorial__title-break { display: none; }
         }
 
         /* ── Buttons ── */
         .btn-primary { display: inline-block; background-color: var(--orange); color: var(--navy-deep); border: 2px solid var(--orange); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgb(var(--orange-rgb) / 0.45); }
-        .btn-secondary { display: inline-block; background-color: transparent; color: var(--white); border: 2px solid rgb(var(--white-rgb) / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
+        .btn-secondary { display: inline-block; background-color: rgb(var(--navy-deep-rgb) / 0.55); color: var(--white); border: 2px solid rgb(var(--white-rgb) / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-secondary:hover { background-color: var(--white); color: var(--navy-deep); border-color: var(--white); }
 
         /* ── Cards ── */
@@ -711,12 +719,12 @@
 
                 <!-- Desktop Navigation -->
                 <div class="hidden lg:flex items-center space-x-5 xl:space-x-7">
-                    <a href="#about" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">About</a>
-                    <a href="#pricing" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Rates</a>
-                    <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
-                    <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
-                    <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3 rounded-lg font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md hover:shadow-lg">
+                    <a href="#about" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">About</a>
+                    <a href="#pricing" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Rates</a>
+                    <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
+                    <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
+                    <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
+                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md hover:shadow-lg">
                         Call to Book
                     </a>
                 </div>
