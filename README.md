@@ -16,6 +16,7 @@ See [PRODUCT.md](PRODUCT.md) for brand voice, audience, and design principles.
 ├── assets/images/      # Logos and image assets
 ├── assets/js/          # Contact form script
 ├── _headers            # Cloudflare cache rules for images
+├── .assetsignore       # Files Cloudflare must not publish (docs, config)
 ├── PRODUCT.md          # Product and brand guidelines
 └── docs/               # Design specs and documentation
 ```
