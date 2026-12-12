@@ -78,22 +78,25 @@
             --text-primary: #131820;
             --text-body:    #4a5568;
             --text-muted:   #5f6b7a;
-            --coral:        #ffcc70;
+            --highlight:    #ffcc70;
             /* Semantic tokens — context-aware contrast */
             --text-on-dark-muted:  #a8c5d5;
             --text-on-dark-subtle: #8fa3b8;
             --text-on-dark-body:   #f5ebe0;
             --accent-on-light:     #a34a08;
-            --coral-on-light:      #a34a08;
-            --accent-soft-coral:   rgba(255, 204, 112, 0.28);
+            --highlight-soft:      rgba(255, 204, 112, 0.28);
             --nav-text:            #3d4a5c;
-            --nav-hover-bg:        #f3efe8;
-            --nav-border:          #e5dfd6;
             --footer-text:         #9aa8b8;
             --border-warm:         #e5dfd6;
             --border-navy:         #2a4568;
             --focus-ring:          var(--navy-deep);
             --border-field:        #6b82a3;
+            --error-text:          #fca5a5;
+            /* Channels of the colours above, for part-transparent use: rgb(var(--navy-deep-rgb) / 0.5) */
+            --navy-deep-rgb:       14 27 52;
+            --white-rgb:           254 254 254;
+            --orange-rgb:          245 158 11;
+            --error-rgb:           248 113 113;
         }
 
         /* OKLCH overrides for modern browsers — perceptually uniform, tinted neutrals */
@@ -110,16 +113,13 @@
                 --text-primary: oklch(16% 0.037 275);
                 --text-body:    oklch(40% 0.020 255);
                 --text-muted:   oklch(52% 0.014 255);
-                --coral:        oklch(86% 0.17 62);
+                --highlight:    oklch(86% 0.17 62);
                 --text-on-dark-muted:  oklch(84% 0.022 230);
                 --text-on-dark-subtle: oklch(72% 0.020 230);
                 --text-on-dark-body:   oklch(94% 0.030 85);
                 --accent-on-light:     oklch(51.5% 0.135 49);
-                --coral-on-light:      oklch(51.5% 0.135 49);
-                --accent-soft-coral:   oklch(86% 0.17 62 / 0.28);
+                --highlight-soft:      oklch(86% 0.17 62 / 0.28);
                 --nav-text:            oklch(38% 0.022 255);
-                --nav-hover-bg:        oklch(95% 0.012 80);
-                --nav-border:          oklch(91% 0.010 80);
                 --footer-text:         oklch(72% 0.018 255);
                 --border-warm:         oklch(91% 0.010 80);
                 --border-navy:         oklch(34% 0.050 250);
@@ -130,7 +130,7 @@
         /*
          * Accent hierarchy
          * Orange → actions (buttons, link hovers, focus, CTAs)
-         * Coral  → highlights (stats, icons, savings, stars, labels)
+         * Highlight (soft amber) → stats, icons, savings, stars, labels
          */
 
         /* Utility classes */
@@ -143,13 +143,8 @@
         .icon { display: inline-block; flex-shrink: 0; width: 1.25em; height: 1em; fill: currentColor; vertical-align: -0.125em; }
 
         .text-campground-dark { color: var(--text-primary); }
-        .text-highlight { color: var(--coral); }
-        .text-highlight-readable { color: var(--coral-on-light); }
-        /* Icons on light surfaces (pricing cards, cottage list) */
-        .bg-white .text-highlight-readable,
-        .bg-campground-light .text-highlight-readable {
-            color: var(--accent-on-light);
-        }
+        .text-highlight { color: var(--highlight); }
+        .text-highlight-readable { color: var(--accent-on-light); }
         /* Navy icon tiles are a dark surface: keep the bright orange there */
         .icon-tile .text-highlight-readable { color: var(--orange); }
         .text-on-dark-muted { color: var(--text-on-dark-muted); }
@@ -157,17 +152,17 @@
         .text-footer-muted { color: var(--footer-text); }
         .text-gray-dark { color: var(--text-body); }
 
-        .border-nav { border-color: var(--nav-border); }
+        .border-nav { border-color: var(--border-warm); }
 
         .hover\:text-campground-accent:hover { color: var(--orange); }
         /* Bright orange is too pale on the white nav; the footer is dark and keeps it */
         nav .hover\:text-campground-accent:hover { color: var(--accent-on-light); }
-        .hover\:bg-nav-hover:hover { background-color: var(--nav-hover-bg); }
+        .hover\:bg-nav-hover:hover { background-color: var(--cream); }
 
         /* ── Typography ── */
         /* scroll-padding keeps anchor targets and keyboard focus clear of the fixed 5rem nav */
         html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
-        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 18px; color: var(--text-body); }
+        body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.125rem; color: var(--text-body); }
         h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); }
 
         /* ── Skip to Content (Accessibility) ── */
@@ -210,21 +205,12 @@
             pointer-events: none;
             background:
                 linear-gradient(128deg,
-                    rgba(14, 27, 52, 0.72) 0%,
-                    rgba(14, 27, 52, 0.48) 28%,
-                    rgba(14, 27, 52, 0.14) 48%,
+                    rgb(var(--navy-deep-rgb) / 0.72) 0%,
+                    rgb(var(--navy-deep-rgb) / 0.48) 28%,
+                    rgb(var(--navy-deep-rgb) / 0.14) 48%,
                     transparent 68%),
                 linear-gradient(to top,
-                    rgba(14, 27, 52, 0.42) 0%,
-                    transparent 42%);
-            background:
-                linear-gradient(128deg,
-                    oklch(17% 0.063 250 / 0.72) 0%,
-                    oklch(17% 0.063 250 / 0.48) 28%,
-                    oklch(17% 0.063 250 / 0.14) 48%,
-                    transparent 68%),
-                linear-gradient(to top,
-                    oklch(17% 0.063 250 / 0.42) 0%,
+                    rgb(var(--navy-deep-rgb) / 0.42) 0%,
                     transparent 42%);
         }
         .hero-editorial__layout {
@@ -232,7 +218,7 @@
             max-width: min(38rem, 46vw);
         }
         .hero-editorial__copy { text-align: left; }
-        .hero-editorial .text-highlight { color: var(--coral); }
+        .hero-editorial .text-highlight { color: var(--highlight); }
         .hero-editorial .text-hero-subtitle { color: var(--text-on-dark-body); }
         .hero-editorial__subtitle {
             max-width: 38ch;
@@ -252,7 +238,7 @@
             gap: 0.35rem 0;
             margin-top: clamp(1.25rem, 3vh, 1.75rem);
             padding-top: 1rem;
-            border-top: 1px solid oklch(99% 0.004 80 / 0.16);
+            border-top: 1px solid rgb(var(--white-rgb) / 0.16);
             font-size: 0.8125rem;
             font-weight: 600;
             letter-spacing: 0.03em;
@@ -264,10 +250,10 @@
             content: "·";
             margin: 0 0.5em; /* spaces in content collapse at the edge of a flex item */
             font-weight: 400;
-            color: oklch(99% 0.004 80 / 0.5);
+            color: rgb(var(--white-rgb) / 0.5);
         }
         .hero-editorial__facts strong {
-            color: var(--coral);
+            color: var(--highlight);
             font-weight: 800;
         }
         @media (min-width: 1024px) {
@@ -316,21 +302,21 @@
                 background:
                     linear-gradient(to bottom,
                         transparent,
-                        rgba(14, 27, 52, 0.64) 5rem,
-                        rgba(14, 27, 52, 0.82) 10rem,
-                        rgba(14, 27, 52, 0.92));
+                        rgb(var(--navy-deep-rgb) / 0.64) 5rem,
+                        rgb(var(--navy-deep-rgb) / 0.82) 10rem,
+                        rgb(var(--navy-deep-rgb) / 0.92));
             }
             .hero-editorial__copy h1 {
                 text-shadow:
-                    0 1px 2px oklch(17% 0.063 250 / 0.95),
-                    0 4px 20px oklch(17% 0.063 250 / 0.65);
+                    0 1px 2px rgb(var(--navy-deep-rgb) / 0.95),
+                    0 4px 20px rgb(var(--navy-deep-rgb) / 0.65);
             }
             .hero-editorial__copy p,
             .hero-editorial__facts {
-                text-shadow: 0 1px 3px oklch(17% 0.063 250 / 0.9);
+                text-shadow: 0 1px 3px rgb(var(--navy-deep-rgb) / 0.9);
             }
             .hero-editorial .text-hero-subtitle {
-                color: oklch(99% 0.004 80 / 0.95);
+                color: rgb(var(--white-rgb) / 0.95);
             }
             .hero-editorial__layout { max-width: none; }
         }
@@ -341,13 +327,13 @@
 
         /* ── Buttons ── */
         .btn-primary { display: inline-block; background-color: var(--orange); color: var(--navy-deep); border: 2px solid var(--orange); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
-        .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgba(245, 158, 11, 0.45); box-shadow: 0 4px 16px oklch(75% 0.21 58 / 0.45); }
-        .btn-secondary { display: inline-block; background-color: transparent; color: var(--white); border: 2px solid rgba(254, 254, 254, 0.4); border: 2px solid oklch(99% 0.004 80 / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
+        .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgb(var(--orange-rgb) / 0.45); }
+        .btn-secondary { display: inline-block; background-color: transparent; color: var(--white); border: 2px solid rgb(var(--white-rgb) / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-secondary:hover { background-color: var(--white); color: var(--navy-deep); border-color: var(--white); }
 
         /* ── Cards ── */
         .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
-        .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(12, 18, 44, 0.12); box-shadow: 0 12px 40px oklch(6% 0.02 250 / 0.12); }
+        .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgb(0 0 0 / 0.12); }
 
         /* ── Nav CTA ── */
         .btn-nav { background-color: var(--orange); transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
@@ -495,14 +481,14 @@
         .contact-form__field textarea:focus {
             outline: none;
             border-color: var(--orange);
-            box-shadow: 0 0 0 3px oklch(75% 0.21 58 / 0.25);
+            box-shadow: 0 0 0 3px rgb(var(--orange-rgb) / 0.25);
         }
         .contact-form__field textarea { min-height: 8rem; resize: vertical; }
         .contact-form__field--error input,
-        .contact-form__field--error textarea { border-color: #f87171; }
+        .contact-form__field--error textarea { border-color: rgb(var(--error-rgb)); }
         .contact-form__error {
             font-size: 0.8125rem;
-            color: #fca5a5;
+            color: var(--error-text);
             margin: 0;
         }
         .contact-form__status {
@@ -513,14 +499,14 @@
             line-height: 1.5;
         }
         .contact-form__status--success {
-            background-color: oklch(75% 0.21 58 / 0.15);
+            background-color: rgb(var(--orange-rgb) / 0.15);
             color: var(--white);
-            border: 1px solid oklch(75% 0.21 58 / 0.35);
+            border: 1px solid rgb(var(--orange-rgb) / 0.35);
         }
         .contact-form__status--error {
-            background-color: oklch(60% 0.2 25 / 0.15);
-            color: #fecaca;
-            border: 1px solid oklch(60% 0.2 25 / 0.35);
+            background-color: rgb(var(--error-rgb) / 0.15);
+            color: var(--error-text);
+            border: 1px solid rgb(var(--error-rgb) / 0.35);
         }
         .contact-form__submit { width: 100%; border: none; }
         .contact-form__submit:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
@@ -533,7 +519,7 @@
         }
         .contact-form__callout { margin: 0; font-size: 0.875rem; line-height: 1.5; }
         .min-h-400 { min-height: 400px; }
-        .border-top-subtle { border-top: 1px solid rgba(254, 254, 254, 0.08); border-top: 1px solid oklch(99% 0.004 80 / 0.08); }
+        .border-top-subtle { border-top: 1px solid rgb(var(--white-rgb) / 0.08); }
         .bg-footer { background-color: var(--footer-bg); }
         /* Touch screens get 44px-tall footer links; with a mouse the tighter list stays */
         @media (pointer: coarse) {
@@ -542,17 +528,17 @@
         /* The lone social icon: padding grows the target, the negative margin keeps the layout */
         .bg-footer a[aria-label] { display: inline-block; padding: 0.75rem; margin: -0.75rem; }
         .pricing-includes { background-color: var(--navy-light); border: 1px solid var(--border-navy); border-radius: 0.75rem; padding: 1.5rem 1.25rem; }
-        .pricing-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.22); box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.22); }
+        .pricing-card { display: flex; flex-direction: column; height: 100%; min-width: 0; box-shadow: 0 8px 32px rgb(0 0 0 / 0.22); }
         .pricing-card-body { flex: 1; display: flex; flex-direction: column; padding: clamp(1.25rem, 4vw, 2rem); }
         .pricing-card-footer { margin-top: auto; }
         .pricing-card-badge { text-align: center; padding: 0.5rem 0; min-height: 2rem; display: flex; align-items: center; justify-content: center; }
-        .pricing-card-badge--travel { background-color: var(--accent-soft-coral); }
-        .pricing-card-badge--travel span { color: var(--coral-on-light); }
+        .pricing-card-badge--travel { background-color: var(--highlight-soft); }
+        .pricing-card-badge--travel span { color: var(--accent-on-light); }
         .pricing-card-badge--unavailable { background-color: var(--text-muted); }
         .pricing-card-badge--unavailable span { color: var(--white); }
         .pricing-card--unavailable {
             opacity: 0.82;
-            box-shadow: 0 8px 32px oklch(6% 0.02 250 / 0.12);
+            box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
         }
         .pricing-card--unavailable .pricing-price { color: var(--text-muted); }
         .pricing-cta--disabled {
@@ -572,8 +558,8 @@
             user-select: none;
         }
         .pricing-card-notes { text-align: left; }
-        .pricing-effective { color: var(--coral-on-light); font-weight: 700; font-size: clamp(0.875rem, 2.5vw, 0.9375rem); }
-        .pricing-savings { display: inline-block; background-color: var(--accent-soft-coral); color: var(--coral-on-light); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; border-radius: 9999px; margin-top: 0.5rem; max-width: 100%; text-align: center; line-height: 1.35; text-wrap: balance; }
+        .pricing-effective { color: var(--accent-on-light); font-weight: 700; font-size: clamp(0.875rem, 2.5vw, 0.9375rem); }
+        .pricing-savings { display: inline-block; background-color: var(--highlight-soft); color: var(--accent-on-light); font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; padding: 0.25rem 0.625rem; border-radius: 9999px; margin-top: 0.5rem; max-width: 100%; text-align: center; line-height: 1.35; text-wrap: balance; }
         .pricing-lead { font-size: clamp(1rem, 2.5vw, 1.125rem); text-wrap: balance; }
         .pricing-includes-list {
             display: grid;
@@ -624,7 +610,7 @@
         .pricing-disclaimer { font-size: clamp(0.8125rem, 2vw, 0.875rem); text-wrap: balance; padding-inline: 0.5rem; color: var(--text-on-dark-muted); }
         .pricing-disclaimer a { color: var(--orange); font-weight: 600; }
         .pricing-disclaimer a:hover { color: var(--orange-hover); }
-        .badge-distance { display: inline-flex; align-items: center; color: var(--coral-on-light); background-color: var(--accent-soft-coral); font-size: 0.875rem; font-weight: 600; padding: 0.375rem 0.875rem; border-radius: 9999px; }
+        .badge-distance { display: inline-flex; align-items: center; color: var(--accent-on-light); background-color: var(--highlight-soft); font-size: 0.875rem; font-weight: 600; padding: 0.375rem 0.875rem; border-radius: 9999px; }
         .section-dark { background-color: var(--navy); }
         .section-dark h2 { color: var(--white); }
         .link-on-dark { color: var(--text-on-dark-muted); text-decoration: none; transition: color 0.3s ease; }
@@ -704,7 +690,7 @@
     </svg>
 
     <!-- Skip to Content -->
-    <a href="#about" class="skip-link">Skip to content</a>
+    <a href="#main" class="skip-link">Skip to content</a>
 
     <!-- ════════════════════════════════════════ -->
     <!-- Navigation                              -->
@@ -767,7 +753,7 @@
         </div>
     </nav>
 
-    <main>
+    <main id="main">
     <!-- ════════════════════════════════════════ -->
     <!-- Hero Section                            -->
     <!-- ════════════════════════════════════════ -->
@@ -783,7 +769,7 @@
                     <a href="tel:501-732-9535" class="btn-primary">Call to Reserve</a>
                     <a href="#pricing" class="btn-secondary">View Rates</a>
                 </div>
-                <p class="hero-editorial__facts" aria-label="Park highlights">
+                <p class="hero-editorial__facts">
                     <span><strong>24</strong> full-hookup sites</span>
                     <span>from <strong>$525</strong> / month</span>
                     <span><strong>24/7</strong> access</span>
@@ -916,8 +902,8 @@
             </div>
 
             <div class="pricing-grid" data-reveal>
-                <!-- Monthly — Best Value (shown first on mobile) -->
-                <div class="order-1 lg:order-3 bg-white rounded-xl overflow-hidden card-lift pricing-card">
+                <!-- Monthly — Best Value -->
+                <div class="bg-white rounded-xl overflow-hidden card-lift pricing-card">
                     <div class="pricing-card-badge bg-campground-accent text-campground-dark">
                         <span class="font-bold uppercase tracking-widest">Best Value</span>
                     </div>
@@ -933,7 +919,7 @@
                             </div>
                             <p class="pricing-effective mt-2">~$18/night</p>
                             <span class="pricing-savings">Save ~50% vs weekly</span>
-                            <div class="pricing-monthly-tiers" aria-label="Monthly rates by A/C">
+                            <div class="pricing-monthly-tiers">
                                 <div class="pricing-monthly-tier">
                                     <span class="pricing-monthly-tier__label">Single A/C</span>
                                     <span class="pricing-monthly-tier__price">$525/mo</span>
@@ -964,39 +950,8 @@
                     </div>
                 </div>
 
-                <!-- Nightly -->
-                <div class="order-2 lg:order-1 bg-white rounded-xl overflow-hidden pricing-card pricing-card--unavailable" aria-disabled="true">
-                    <div class="pricing-card-badge pricing-card-badge--unavailable">
-                        <span class="font-bold uppercase tracking-widest">Currently Unavailable</span>
-                    </div>
-                    <div class="pricing-card-header text-center bg-campground-light">
-                        <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Nightly</h3>
-                    </div>
-                    <div class="pricing-card-body text-center">
-                        <div class="mb-5 sm:mb-6">
-                            <div class="pricing-price-wrap">
-                                <span class="pricing-price">$60</span>
-                                <span class="pricing-price-unit">/night</span>
-                            </div>
-                        </div>
-                        <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
-                            <li class="flex items-start">
-                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-bolt"/></svg>
-                                Electric included
-                            </li>
-                            <li class="flex items-start">
-                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-moon"/></svg>
-                                Perfect for short visits &amp; weekend getaways
-                            </li>
-                        </ul>
-                        <div class="pricing-card-footer">
-                            <span class="pricing-cta--disabled" role="status">Currently Unavailable</span>
-                        </div>
-                    </div>
-                </div>
-
                 <!-- Weekly -->
-                <div class="order-3 lg:order-2 bg-white rounded-xl overflow-hidden card-lift pricing-card">
+                <div class="bg-white rounded-xl overflow-hidden card-lift pricing-card">
                     <div class="pricing-card-badge pricing-card-badge--travel">
                         <span class="font-bold uppercase tracking-widest">Popular for Travel</span>
                     </div>
@@ -1023,6 +978,37 @@
                         </ul>
                         <div class="pricing-card-footer">
                             <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call to Reserve</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Nightly -->
+                <div class="bg-white rounded-xl overflow-hidden pricing-card pricing-card--unavailable">
+                    <div class="pricing-card-badge pricing-card-badge--unavailable">
+                        <span class="font-bold uppercase tracking-widest">Currently Unavailable</span>
+                    </div>
+                    <div class="pricing-card-header text-center bg-campground-light">
+                        <h3 class="text-sm font-bold text-campground-dark uppercase tracking-widest">Nightly</h3>
+                    </div>
+                    <div class="pricing-card-body text-center">
+                        <div class="mb-5 sm:mb-6">
+                            <div class="pricing-price-wrap">
+                                <span class="pricing-price">$60</span>
+                                <span class="pricing-price-unit">/night</span>
+                            </div>
+                        </div>
+                        <ul class="pricing-card-notes text-gray-dark space-y-2 mb-6 sm:mb-8 text-sm leading-snug">
+                            <li class="flex items-start">
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-bolt"/></svg>
+                                Electric included
+                            </li>
+                            <li class="flex items-start">
+                                <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-moon"/></svg>
+                                Perfect for short visits &amp; weekend getaways
+                            </li>
+                        </ul>
+                        <div class="pricing-card-footer">
+                            <span class="pricing-cta--disabled">Currently Unavailable</span>
                         </div>
                     </div>
                 </div>
@@ -1101,81 +1087,81 @@
 
             <div class="max-w-3xl mx-auto" data-reveal>
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1">
+                    <h3><button class="faq-question" id="faq-btn-1" aria-expanded="false" aria-controls="faq-1">
                         <span>What hookups are available at each site?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-1" role="region" aria-labelledby="faq-btn-1">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-1">
                         <div class="faq-answer-inner">Every site includes full hookups with water, sewer, and 30/50 amp electrical service.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2">
+                    <h3><button class="faq-question" id="faq-btn-2" aria-expanded="false" aria-controls="faq-2">
                         <span>Is the park pet friendly?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-2" role="region" aria-labelledby="faq-btn-2">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-2">
                         <div class="faq-answer-inner">Yes! We welcome well-behaved pets. Please keep dogs on a leash in common areas and clean up after them.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3">
+                    <h3><button class="faq-question" id="faq-btn-3" aria-expanded="false" aria-controls="faq-3">
                         <span>What are your check-in and check-out times?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-3" role="region" aria-labelledby="faq-btn-3">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-3">
                         <div class="faq-answer-inner">Check-in is at 1:00 PM and check-out is at 11:00 AM. Please contact us if you need to arrange a different time.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4">
+                    <h3><button class="faq-question" id="faq-btn-4" aria-expanded="false" aria-controls="faq-4">
                         <span>Is electricity included in the monthly rate?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-4" role="region" aria-labelledby="faq-btn-4">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-4">
                         <div class="faq-answer-inner">Yes. Monthly rates are $525/month for a single A/C and $550/month for 2 A/Cs, with electric included. Weekly rates include electric. Nightly sites are currently unavailable.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-5">
+                    <h3><button class="faq-question" id="faq-btn-5" aria-expanded="false" aria-controls="faq-5">
                         <span>Do you have laundry facilities?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-5" role="region" aria-labelledby="faq-btn-5">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-5">
                         <div class="faq-answer-inner">Please contact us for current laundry facility availability.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-6">
+                    <h3><button class="faq-question" id="faq-btn-6" aria-expanded="false" aria-controls="faq-6">
                         <span>How far is the park from Hot Springs?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-6" role="region" aria-labelledby="faq-btn-6">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-6">
                         <div class="faq-answer-inner">Hot Springs National Park is approximately 25 miles from Smith Loop RV Park, about a 30-minute drive.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-7" aria-expanded="false" aria-controls="faq-7">
+                    <h3><button class="faq-question" id="faq-btn-7" aria-expanded="false" aria-controls="faq-7">
                         <span>Can I have visitors at my site?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-7" role="region" aria-labelledby="faq-btn-7">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-7">
                         <div class="faq-answer-inner">Guests are welcome to have visitors during the day. Please check with the office regarding overnight visitor policies.</div>
                     </div>
                 </div>
 
                 <div class="faq-item" data-faq>
-                    <button class="faq-question" id="faq-btn-8" aria-expanded="false" aria-controls="faq-8">
+                    <h3><button class="faq-question" id="faq-btn-8" aria-expanded="false" aria-controls="faq-8">
                         <span>What is your cancellation policy?</span>
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
-                    </button>
-                    <div class="faq-answer" id="faq-8" role="region" aria-labelledby="faq-btn-8">
+                    </button></h3>
+                    <div class="faq-answer" id="faq-8">
                         <div class="faq-answer-inner">Please contact us at (501) 732-9535 to discuss cancellations or changes to your reservation.</div>
                     </div>
                 </div>

@@ -50,6 +50,6 @@ Peaceful, scenic, outdoorsy. The park earns trust through understated confidence
 - WCAG AA baseline minimum
 - Reduced motion support already implemented (`prefers-reduced-motion`) — maintain it
 - Skip-to-content link in place — keep and verify it works
-- `--text-muted` (#878d99) only on dark navy backgrounds; use `--text-body` (#4a5568) on light backgrounds
+- `--text-muted` (#5f6b7a) is the lightest grey used for text and passes AA on white; body copy uses `--text-body` (#4a5568)
 - All images require meaningful alt text; decorative images use `alt=""`
 - No accessibility requirements beyond AA have been specified
