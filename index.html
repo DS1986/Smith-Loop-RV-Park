@@ -328,8 +328,11 @@
         }
         /* Phones held sideways: tighten the hero so the call button is on the first screen */
         @media (max-height: 500px) and (orientation: landscape) {
+            /* top padding stays at 2rem: any less and the headline slides under the logo that hangs from the nav */
             .hero-editorial { padding-block: 2rem 1.5rem; }
-            .hero-editorial__copy h1 { font-size: 1.875rem; }
+            .hero-editorial__copy h1 { font-size: 1.875rem; line-height: 1.1; margin-bottom: 0.25rem; }
+            .hero-editorial__copy > .text-highlight { margin-bottom: 0.375rem; }
+            .hero-editorial__copy .hero-editorial__subtitle { margin-bottom: 0.75rem; }
             .hero-editorial__title-break { display: none; }
         }
 
@@ -657,6 +660,8 @@
         a:focus, button:focus { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
         a:focus:not(:focus-visible), button:focus:not(:focus-visible) { outline: none; }
         a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+        /* On the photo the amber ring can land on the lit RV: a navy band behind it keeps the ring visible wherever it falls */
+        .hero-editorial a:focus-visible { box-shadow: 0 0 0 6px rgb(var(--navy-deep-rgb) / 0.85); }
     </style>
     <!-- FAQ accessible without JavaScript -->
     <noscript>
