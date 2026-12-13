@@ -2981,7 +2981,7 @@
   L 181.62 199.87
   Z"
 />
-<path fill="#fd2a00" d="
+<path fill="#fd2a00" stroke="#fd2a00" stroke-width="2.4" stroke-linejoin="round" d="
   M 127.95 1.80
   C 177.52 1.78 223.77 32.63 242.76 78.54
   Q 255.45 109.25 251.03 143.72
@@ -5586,7 +5586,7 @@
   L 230.42 157.62
   Z"
 />
-<path fill="#fd2a00" d="
+<path fill="#fd2a00" stroke="#fd2a00" stroke-width="2.4" stroke-linejoin="round" d="
   M 127.91 252.08
   C 169.76 252.07 207.56 229.41 229.04 193.99
   A 0.84 0.82 -77.3 0 1 229.64 193.60
