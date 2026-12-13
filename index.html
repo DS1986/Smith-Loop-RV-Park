@@ -164,6 +164,9 @@
         html { margin: 0; padding: 0; background-color: var(--cream); scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
         body { margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-size: 1.125rem; color: var(--text-body); }
         h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); overflow-wrap: break-word; }
+        /* No lone word on a last line, where the browser supports it */
+        p, li { text-wrap: pretty; }
+        ::selection { background-color: var(--highlight); color: var(--navy-deep); }
 
         /* ── Skip to Content (Accessibility) ── */
         .skip-link { position: absolute; top: -100%; left: 50%; transform: translateX(-50%); background: var(--orange); color: var(--navy-deep); padding: 12px 24px; border-radius: 0 0 8px 8px; font-weight: 700; z-index: 100; transition: top 0.2s; }
@@ -218,8 +221,9 @@
             max-width: min(38rem, 46vw);
         }
         .hero-editorial__copy { text-align: left; }
-        .hero-editorial .text-highlight { color: var(--highlight); }
         .hero-editorial .text-hero-subtitle { color: var(--text-on-dark-body); }
+        /* the park's name never splits across two lines */
+        .hero-editorial__copy h1 .text-highlight { white-space: nowrap; }
         .hero-editorial__subtitle {
             max-width: 38ch;
         }
@@ -267,6 +271,11 @@
         @media (min-width: 1921px), (min-width: 1024px) and (min-resolution: 1.5dppx) {
             .hero-editorial__bg { background-image: url('assets/images/og-background-2560.webp'); }
         }
+        /* If the two buttons cannot share a line they stack at the full width of the copy, not at two ragged widths */
+        @media (min-width: 480px) {
+            .hero-editorial__actions { width: fit-content; }
+            .hero-editorial__actions > a { flex: 1 1 auto; }
+        }
         @media (max-width: 479px) {
             .hero-editorial__actions { flex-direction: column; }
             .hero-editorial__actions .btn-primary,
@@ -279,10 +288,8 @@
                 padding-top: 5rem;
                 padding-bottom: clamp(1.5rem, 4vh, 2rem);
             }
-            .hero-editorial__copy { text-align: left; }
             .hero-editorial__title-break { display: none; }
             .hero-editorial__subtitle { max-width: none; }
-            .hero-editorial__actions { justify-content: flex-start; }
             .hero-editorial__facts {
                 justify-content: center;
                 text-align: center;
@@ -325,6 +332,8 @@
             .hero-editorial__bg { background-position: 50% 34%; }
             /* keeps the last words of each line off the lit side of the RV */
             .hero-editorial__subtitle { max-width: 30ch; }
+            /* the copy column is narrow here: slimmer buttons keep the pair on one line */
+            .hero-editorial__actions > a { padding-inline: 1.5rem; }
         }
         /* Phones held sideways: tighten the hero so the call button is on the first screen */
         @media (max-height: 500px) and (orientation: landscape) {
@@ -334,6 +343,7 @@
             .hero-editorial__copy > .text-highlight { margin-bottom: 0.375rem; }
             .hero-editorial__copy .hero-editorial__subtitle { margin-bottom: 0.75rem; }
             .hero-editorial__title-break { display: none; }
+            .hero-editorial__actions > a { padding-inline: 0.875rem; }
         }
 
         /* ── Buttons ── */
@@ -346,13 +356,15 @@
         .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
         .card-lift:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgb(0 0 0 / 0.12); }
 
+        /* Cards in a row: the closing line (reviewer, distance) sits at the bottom of each card, whatever the text length */
+        #testimonials-grid > div, .attraction-card, .attraction-card > div:last-child { display: flex; flex-direction: column; }
+        .attraction-card > div:last-child { flex: 1; align-items: flex-start; }
+        #testimonials-grid > div > :last-child, .badge-distance { margin-top: auto; }
+
         /* ── Nav CTA ── */
         .btn-nav { background-color: var(--orange); transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
         .btn-nav:hover { background-color: var(--orange-hover); transform: translateY(-1px); }
 
-        .faq-intro {
-            text-wrap: pretty;
-        }
         .faq-item { border-bottom: 1px solid var(--border-warm); }
         .faq-question {
             width: 100%;
@@ -463,7 +475,6 @@
         }
 
         /* ── Utility classes (extracted from inline styles) ── */
-        .text-hero-subtitle { color: var(--text-on-dark-muted); }
         .inset-panel { background-color: var(--navy-light); border: 1px solid var(--border-navy); }
         .contact-form { display: flex; flex-direction: column; gap: 1.25rem; }
         .contact-form__field { display: flex; flex-direction: column; gap: 0.375rem; }
@@ -484,6 +495,7 @@
             font-family: inherit;
             font-size: 1rem;
             line-height: 1.5;
+            caret-color: var(--orange);
             transition: border-color 0.2s ease, box-shadow 0.2s ease;
         }
         .contact-form__field input::placeholder,
@@ -552,16 +564,14 @@
             box-shadow: 0 8px 32px rgb(0 0 0 / 0.12);
         }
         .pricing-card--unavailable .pricing-price { color: var(--text-muted); }
+        /* Sits beside .pricing-cta on the element, which gives it the same size as the live buttons */
         .pricing-cta--disabled {
             display: block;
             width: 100%;
-            padding: 0.75rem 1rem;
+            border: 2px solid transparent;
             border-radius: 0.5rem;
             font-weight: 700;
             text-transform: uppercase;
-            letter-spacing: 0.04em;
-            font-size: 0.8125rem;
-            line-height: 1.35;
             text-align: center;
             color: var(--white);
             background-color: var(--text-muted);
@@ -648,6 +658,8 @@
                 justify-self: auto;
             }
             .pricing-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+            /* Side by side, the cards without a "Starting at" line leave its height free (one 0.8125rem line + 0.25rem margin), so the three prices share a line */
+            .pricing-price-wrap:first-child { margin-top: 1.46875rem; }
             .pricing-cta { font-size: 0.875rem; padding: 0.875rem 1.25rem; }
         }
         @media (min-width: 1024px) and (max-width: 1279px) {
@@ -986,7 +998,7 @@
                             </li>
                             <li class="flex items-start">
                                 <svg class="icon text-highlight-readable mr-2 mt-0.5 flex-shrink-0" aria-hidden="true"><use href="#i-route"/></svg>
-                                Great for road trips &amp; week-long stays
+                                Great for road trips &amp; week&#8209;long stays
                             </li>
                         </ul>
                         <div class="pricing-card-footer">
@@ -1021,7 +1033,7 @@
                             </li>
                         </ul>
                         <div class="pricing-card-footer">
-                            <span class="pricing-cta--disabled">Currently Unavailable</span>
+                            <span class="pricing-cta pricing-cta--disabled">Currently Unavailable</span>
                         </div>
                     </div>
                 </div>
@@ -1089,13 +1101,13 @@
     </section>
 
     <!-- ════════════════════════════════════════ -->
-    <!-- FAQ Section (NEW)                       -->
+    <!-- FAQ Section                             -->
     <!-- ════════════════════════════════════════ -->
     <section id="faq" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
                 <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Frequently Asked Questions</h2>
-                <p class="faq-intro text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need to know before your&nbsp;stay</p>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need to know before your stay.</p>
             </div>
 
             <div class="max-w-3xl mx-auto" data-reveal>
@@ -1289,7 +1301,7 @@
                     <div class="mt-8 p-6 rounded-xl inset-panel">
                         <h3 class="font-bold text-lg mb-3 text-highlight">Office Hours &amp; Info</h3>
                         <div class="space-y-2 text-on-dark-muted text-sm">
-                            <p><strong class="text-white">Office:</strong> Monday - Sunday, 8:00 AM - 6:00 PM</p>
+                            <p><strong class="text-white">Office:</strong> Monday – Sunday, 8:00 AM – 6:00 PM</p>
                             <p><strong class="text-white">Check-in:</strong> 1:00 PM</p>
                             <p><strong class="text-white">Check-out:</strong> 11:00 AM</p>
                             <p><strong class="text-white">Park Access:</strong> 24/7</p>
@@ -1361,7 +1373,7 @@
                 <div>
                     <h3 class="text-white font-semibold mb-4">Hours</h3>
                     <ul class="space-y-2 text-sm">
-                        <li>Office: 8AM - 6PM Daily</li>
+                        <li>Office: 8:00 AM – 6:00 PM daily</li>
                         <li>Check-in: 1:00 PM</li>
                         <li>Check-out: 11:00 AM</li>
                         <li>Park Access: 24/7</li>
@@ -1425,7 +1437,7 @@
         function truncateText(text, maxChars) {
             const clean = String(text || '').trim();
             if (clean.length <= maxChars) return clean;
-            return `${clean.slice(0, maxChars).trimEnd()}...`;
+            return `${clean.slice(0, maxChars).trimEnd()}…`;
         }
 
         function starsMarkup(starRating) {
@@ -1469,7 +1481,7 @@
                     <div class="text-highlight-readable text-lg mb-4">
                         ${starsMarkup(review?.starRating)}
                     </div>
-                    <p class="text-gray-dark leading-relaxed mb-6 italic">"${escapeHtml(comment)}"</p>
+                    <p class="text-gray-dark leading-relaxed mb-6 italic">“${escapeHtml(comment)}”</p>
                     <div class="flex items-center">
                         ${avatarMarkup}
                         <div>
