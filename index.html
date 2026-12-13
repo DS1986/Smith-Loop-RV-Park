@@ -11,6 +11,7 @@
     <meta property="og:type" content="website">
     <meta property="og:image" content="https://smithlooprvpark.org/assets/images/og-image.jpg">
     <meta property="og:url" content="https://smithlooprvpark.org/">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://smithlooprvpark.org/">
     <link rel="icon" type="image/svg+xml" href="assets/images/smith-loop-rv-park-logo-round.svg">
     <script type="application/ld+json">
@@ -166,6 +167,9 @@
         h1, h2, h3, h4, h5, h6 { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; font-weight: 800; letter-spacing: -0.3px; color: var(--text-primary); overflow-wrap: break-word; }
         /* No lone word on a last line, where the browser supports it */
         p, li { text-wrap: pretty; }
+        /* Section headings sit one clear step under the page heading (30px phone, 48px desktop) */
+        .section-title { font-size: 1.5rem; line-height: 1.2; text-wrap: balance; }
+        @media (min-width: 768px) { .section-title { font-size: 2.25rem; } }
         ::selection { background-color: var(--highlight); color: var(--navy-deep); }
 
         /* ── Skip to Content (Accessibility) ── */
@@ -290,10 +294,6 @@
             }
             .hero-editorial__title-break { display: none; }
             .hero-editorial__subtitle { max-width: none; }
-            .hero-editorial__facts {
-                justify-content: center;
-                text-align: center;
-            }
             /* Shift photo right so warm RV light clears the lower-left copy */
             .hero-editorial__bg { background-position: 84% 22%; }
             /* The fade hangs off the copy, not the hero: on short screens the copy fills most of the hero, and a fade sized in % of the hero ended below the headline. The hero clips the overshoot. */
@@ -344,6 +344,12 @@
             .hero-editorial__copy .hero-editorial__subtitle { margin-bottom: 0.75rem; }
             .hero-editorial__title-break { display: none; }
             .hero-editorial__actions > a { padding-inline: 0.875rem; }
+            /* the page heading is 30px here, so section headings step down with it */
+            .section-title { font-size: 1.5rem; }
+        }
+        /* Sideways phones: the pair may run past the narrow copy column, so "View Rates" stays on the first screen too */
+        @media (max-height: 500px) and (orientation: landscape) and (min-width: 480px) {
+            .hero-editorial__actions { width: max-content; }
         }
 
         /* ── Buttons ── */
@@ -351,6 +357,8 @@
         .btn-primary:hover { background-color: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 4px 16px rgb(var(--orange-rgb) / 0.45); }
         .btn-secondary { display: inline-block; background-color: rgb(var(--navy-deep-rgb) / 0.55); color: var(--white); border: 2px solid rgb(var(--white-rgb) / 0.4); padding: 0.875rem 2.25rem; border-radius: 0.5rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; font-size: 0.875rem; transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease; text-decoration: none; text-align: center; cursor: pointer; }
         .btn-secondary:hover { background-color: var(--white); color: var(--navy-deep); border-color: var(--white); }
+        /* 320px screens: keeps "Call (501) 732-9535" on one line inside a padded card */
+        @media (max-width: 359px) { .btn-primary { padding-inline: 1rem; } }
 
         /* ── Cards ── */
         .card-lift { transition: transform 0.3s ease, box-shadow 0.3s ease; }
@@ -361,9 +369,8 @@
         .attraction-card > div:last-child { flex: 1; align-items: flex-start; }
         #testimonials-grid > div > :last-child, .badge-distance { margin-top: auto; }
 
-        /* ── Nav CTA ── */
-        .btn-nav { background-color: var(--orange); transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease; }
-        .btn-nav:hover { background-color: var(--orange-hover); transform: translateY(-1px); }
+        /* ── Nav CTA: the primary button, sized for the nav bar ── */
+        .btn-nav { padding: 0.75rem 1rem; font-size: 0.8125rem; }
 
         .faq-item { border-bottom: 1px solid var(--border-warm); }
         .faq-question {
@@ -377,7 +384,7 @@
             justify-content: space-between;
             align-items: flex-start;
             gap: 1rem;
-            font-size: 1.1rem;
+            font-size: 1.125rem;
             font-weight: 700;
             color: var(--text-primary);
             font-family: inherit;
@@ -403,10 +410,6 @@
         .faq-item.active .faq-answer { grid-template-rows: 1fr; visibility: visible; }
         .faq-item.active .faq-answer-inner { padding-bottom: 1.25rem; }
 
-        /* ── Attraction cards image zoom ── */
-        .attraction-card .attraction-img { transition: transform 0.4s ease; }
-        .attraction-card:hover .attraction-img { transform: scale(1.05); }
-
         .nav-logo-desktop {
             width: 4.5rem;
             height: 4.5rem;
@@ -430,8 +433,6 @@
             .faq-question { font-size: 1rem; }
             .hero-editorial__copy h1 { font-size: 1.875rem !important; }
             .hero-editorial__subtitle { font-size: 1rem !important; }
-            section h2.text-3xl { font-size: 1.875rem !important; }
-            section h3.text-2xl { font-size: 1.5rem !important; }
         }
 
         /* ── FAQ mobile ── */
@@ -727,22 +728,22 @@
                 <div class="hidden lg:flex items-center">
                     <a href="#" class="flex items-center space-x-3">
                         <img src="assets/images/smith-loop-rv-park-logo.svg" alt="Smith Loop RV Park Logo" class="nav-logo-desktop" width="72" height="72">
-                        <div class="whitespace-nowrap">
-                            <p class="text-xl lg:text-2xl font-bold text-campground-dark">Smith Loop RV Park</p>
-                            <p class="text-xs text-highlight-readable font-semibold uppercase tracking-wider">Your Home Away From Home</p>
+                        <div>
+                            <p class="text-xl lg:text-2xl font-bold text-campground-dark whitespace-nowrap">Smith Loop RV Park</p>
+                            <p class="text-xs text-highlight-readable font-semibold uppercase tracking-wider whitespace-nowrap">Your Home Away From Home</p>
                         </div>
                     </a>
                 </div>
 
                 <!-- Desktop Navigation -->
-                <div class="hidden lg:flex items-center space-x-5 xl:space-x-7">
+                <div class="hidden lg:flex items-center space-x-3 xl:space-x-7">
                     <a href="#about" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">About</a>
                     <a href="#pricing" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Rates</a>
                     <a href="#rental" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
                     <a href="#attractions" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
                     <a href="#contact" class="text-nav hover:text-campground-accent px-2 py-3.5 text-xs font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                    <a href="tel:501-732-9535" class="btn-nav text-campground-dark px-6 py-3.5 rounded-lg font-bold text-xs uppercase tracking-wider whitespace-nowrap shadow-md hover:shadow-lg">
-                        Call to Book
+                    <a href="tel:501-732-9535" class="btn-primary btn-nav whitespace-nowrap">
+                        Call (501)&nbsp;732-9535
                     </a>
                 </div>
 
@@ -771,8 +772,8 @@
                 <a href="#rental" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Cottage</a>
                 <a href="#attractions" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Attractions</a>
                 <a href="#contact" class="text-nav hover:text-campground-accent hover:bg-nav-hover block px-3 py-3 rounded-md text-base font-semibold uppercase tracking-wider transition duration-300">Contact</a>
-                <a href="tel:501-732-9535" class="bg-campground-accent hover:opacity-90 text-campground-dark block px-4 py-3 rounded-lg font-bold text-sm uppercase tracking-wider text-center transition duration-300 mt-4">
-                    Call to Book
+                <a href="tel:501-732-9535" class="btn-primary w-full mt-4">
+                    Call (501)&nbsp;732-9535
                 </a>
             </div>
         </div>
@@ -791,7 +792,7 @@
                 <p class="text-highlight text-sm font-bold uppercase tracking-widest mb-4">Malvern, Arkansas</p>
                 <p class="hero-editorial__subtitle text-base md:text-lg mb-6 font-light leading-relaxed text-hero-subtitle">Full-service RV park in the Ouachita region. Weekly and monthly sites with complete hookups.</p>
                 <div class="hero-editorial__actions">
-                    <a href="tel:501-732-9535" class="btn-primary">Call to Reserve</a>
+                    <a href="tel:501-732-9535" class="btn-primary">Call (501)&nbsp;732-9535</a>
                     <a href="#pricing" class="btn-secondary">View Rates</a>
                 </div>
                 <p class="hero-editorial__facts">
@@ -810,8 +811,8 @@
     <section id="about" class="py-20 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">About Our Park</h2>
-                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Located in the heart of Arkansas, Smith Loop RV Park provides a peaceful retreat for travelers and long-term guests alike. Our friendly atmosphere makes us the perfect choice for your next adventure, whether you're passing through or putting down roots.</p>
+                <h2 class="section-title text-campground-dark mb-4">About Our Park</h2>
+                <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Located in Malvern, Arkansas, Smith Loop RV Park provides a peaceful retreat for travelers and long-term guests alike. Our friendly atmosphere makes us the perfect choice for your next adventure, whether you're passing through or putting down roots.</p>
             </div>
 
             <!-- id kept so older links to #amenities still land on this list -->
@@ -822,7 +823,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Full Hookups</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Water, sewer, and 30/50 amp electrical at every site. No partial hookups.</p>
                     </div>
                 </div>
 
@@ -832,7 +833,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Free WiFi</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Complimentary high-speed internet throughout the park, whether you're working or streaming.</p>
                     </div>
                 </div>
 
@@ -842,7 +843,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Natural Setting</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Mature trees, open skies, and the quiet pace that brought you to Arkansas in the first place.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Mature trees, open skies, and the quiet pace that brought you to Arkansas in the first place.</p>
                     </div>
                 </div>
 
@@ -852,7 +853,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Ample Parking</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Space for your tow vehicle, trailer, and gear.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Space for your tow vehicle, trailer, and gear.</p>
                     </div>
                 </div>
 
@@ -862,7 +863,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">Pet Friendly</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Well-behaved pets welcome throughout the park.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Well-behaved pets welcome throughout the park.</p>
                     </div>
                 </div>
 
@@ -872,7 +873,7 @@
                     </div>
                     <div>
                         <h3 class="font-bold text-campground-dark text-lg mb-1">24/7 Access</h3>
-                        <p class="text-gray-dark text-sm leading-relaxed">Arrive and depart on your own schedule.</p>
+                        <p class="text-gray-dark text-base leading-relaxed">Arrive and depart on your own schedule.</p>
                     </div>
                 </div>
             </div>
@@ -889,7 +890,7 @@
     <section id="testimonials" class="py-24 bg-campground-light" hidden>
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">What Our Guests Say</h2>
+                <h2 class="section-title text-campground-dark mb-4">What Our Guests Say</h2>
             </div>
 
             <div id="testimonials-grid" class="grid md:grid-cols-3 gap-8" data-reveal></div>
@@ -904,7 +905,7 @@
     <section id="pricing" class="section-dark py-12 sm:py-16 lg:py-20">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center mb-8 sm:mb-10" data-reveal>
-                <h2 class="text-3xl md:text-5xl mb-4">RV Site Rates</h2>
+                <h2 class="section-title mb-4">RV Site Rates</h2>
                 <p class="pricing-lead text-on-dark-muted max-w-2xl mx-auto leading-relaxed">Stay a week or a season — 24 full-hookup back&#8209;in sites with better rates the longer you stay.</p>
             </div>
 
@@ -970,7 +971,7 @@
                             </li>
                         </ul>
                         <div class="pricing-card-footer">
-                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call to Reserve</a>
+                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call (501)&nbsp;732-9535</a>
                         </div>
                     </div>
                 </div>
@@ -1002,7 +1003,7 @@
                             </li>
                         </ul>
                         <div class="pricing-card-footer">
-                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call to Reserve</a>
+                            <a href="tel:501-732-9535" class="btn-primary pricing-cta block w-full">Call (501)&nbsp;732-9535</a>
                         </div>
                     </div>
                 </div>
@@ -1052,7 +1053,7 @@
     <section id="rental" class="py-20 bg-campground-light">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Cottage Rental Available</h2>
+                <h2 class="section-title text-campground-dark mb-4">Cottage Rental Available</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Sleeps 4. Full kitchen. Private bathroom. No booking fees.</p>
             </div>
 
@@ -1060,7 +1061,7 @@
                 <div class="bg-white rounded-xl shadow-lg overflow-hidden card-lift">
                     <div class="md:flex">
                         <div class="md:w-1/2 p-8 md:p-10">
-                            <h3 class="text-2xl md:text-3xl font-bold text-campground-dark mb-6">Comfortable Cottage</h3>
+                            <h3 class="text-xl font-bold text-campground-dark mb-6">Comfortable Cottage</h3>
                             <div class="space-y-4 mb-6">
                                 <div class="flex items-center">
                                     <svg class="icon text-highlight-readable text-lg mr-3" aria-hidden="true"><use href="#i-bed"/></svg>
@@ -1083,13 +1084,13 @@
                                     <span class="text-gray-dark">Free WiFi included</span>
                                 </div>
                             </div>
-                            <p class="text-gray-dark mb-8 leading-relaxed text-sm">Perfect for families, couples, or solo travelers looking for a unique camping experience. Our cottage comes fully equipped with everything you need for a comfortable stay.</p>
-                            <a href="tel:501-732-9535" class="btn-primary inline-block">
-                                <svg class="icon mr-2" aria-hidden="true"><use href="#i-phone"/></svg>Call to Book
+                            <p class="text-gray-dark mb-8 leading-relaxed text-base">Perfect for families, couples, or solo travelers looking for a unique camping experience. Our cottage comes fully equipped with everything you need for a comfortable stay.</p>
+                            <a href="tel:501-732-9535" class="btn-primary">
+                                Call (501)&nbsp;732-9535
                             </a>
                         </div>
                         <div class="md:w-1/2 relative min-h-400">
-                            <img src="assets/images/cottage-1.webp" alt="Smith Loop RV Park cottage rental" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
+                            <img src="assets/images/cottage-1.webp" srcset="assets/images/cottage-1-800.webp 800w, assets/images/cottage-1.webp 1200w" sizes="(min-width: 768px) 448px, calc(100vw - 2rem)" alt="Smith Loop RV Park cottage rental" class="absolute inset-0 w-full h-full object-cover" loading="lazy">
                             <div class="absolute top-4 right-4 bg-campground-accent text-campground-dark px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wide">
                                 <svg class="icon mr-1" aria-hidden="true"><use href="#i-house"/></svg>Cottage Rental
                             </div>
@@ -1106,7 +1107,7 @@
     <section id="faq" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Frequently Asked Questions</h2>
+                <h2 class="section-title text-campground-dark mb-4">Frequently Asked Questions</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Everything you need to know before your stay.</p>
             </div>
 
@@ -1127,7 +1128,7 @@
                         <svg class="icon faq-chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg>
                     </button></h3>
                     <div class="faq-answer" id="faq-2">
-                        <div class="faq-answer-inner">Yes! We welcome well-behaved pets. Please keep dogs on a leash in common areas and clean up after them.</div>
+                        <div class="faq-answer-inner">Yes. We welcome well-behaved pets. Please keep dogs on a leash in common areas and clean up after them.</div>
                     </div>
                 </div>
 
@@ -1200,44 +1201,44 @@
     <section id="attractions" class="py-20 bg-campground-light">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl text-campground-dark mb-4">Nearby Attractions</h2>
+                <h2 class="section-title text-campground-dark mb-4">Nearby Attractions</h2>
                 <p class="text-gray-dark max-w-2xl mx-auto text-lg leading-relaxed">Hot Springs, Lake Catherine, and the Ouachita River are all within 25 miles.</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
-                        <img src="assets/images/hot-springs-national-park.webp" alt="Hot Springs National Park" class="w-full h-full object-cover attraction-img" loading="lazy">
+                        <img src="assets/images/hot-springs-national-park.webp" alt="Hot Springs National Park" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Hot Springs National Park</h3>
-                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Experience America's oldest national park, featuring thermal hot springs, historic bathhouses, and scenic mountain trails.</p>
+                        <p class="text-gray-dark text-base mb-4 leading-relaxed">Experience America's oldest national park, featuring thermal hot springs, historic bathhouses, and scenic mountain trails.</p>
                         <span class="badge-distance">
                             <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>25 miles away
                         </span>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
-                        <img src="assets/images/lakecatherine_f.webp" alt="Lake Catherine State Park" class="w-full h-full object-cover attraction-img" loading="lazy">
+                        <img src="assets/images/lakecatherine_f.webp" alt="Lake Catherine State Park" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Lake Catherine State Park</h3>
-                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Discover swimming and hiking at this beautiful state park featuring waterfalls, lake activities, and nature trails.</p>
+                        <p class="text-gray-dark text-base mb-4 leading-relaxed">Discover swimming and hiking at this beautiful state park featuring waterfalls, lake activities, and nature trails.</p>
                         <span class="badge-distance">
                             <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>15 miles away
                         </span>
                     </div>
                 </div>
 
-                <div class="bg-white rounded-xl shadow-md overflow-hidden card-lift attraction-card" data-reveal>
+                <div class="bg-white rounded-xl shadow-md overflow-hidden attraction-card" data-reveal>
                     <div class="h-56 overflow-hidden">
-                        <img src="assets/images/ouachita-river.webp" alt="Ouachita River" class="w-full h-full object-cover attraction-img" loading="lazy">
+                        <img src="assets/images/ouachita-river.webp" alt="Ouachita River" class="w-full h-full object-cover" loading="lazy">
                     </div>
                     <div class="p-6">
                         <h3 class="text-xl font-bold text-campground-dark mb-2">Ouachita River</h3>
-                        <p class="text-gray-dark text-sm mb-4 leading-relaxed">Enjoy fishing, kayaking, and canoeing on one of Arkansas's most scenic rivers, perfect for outdoor enthusiasts.</p>
+                        <p class="text-gray-dark text-base mb-4 leading-relaxed">Enjoy fishing, kayaking, and canoeing on one of Arkansas's most scenic rivers, perfect for outdoor enthusiasts.</p>
                         <span class="badge-distance">
                             <svg class="icon mr-2" aria-hidden="true"><use href="#i-location-dot"/></svg>5 miles away
                         </span>
@@ -1253,8 +1254,8 @@
     <section id="contact" class="section-dark py-20">
         <div class="max-w-7xl mx-auto px-4">
             <div class="text-center mb-12" data-reveal>
-                <h2 class="text-3xl md:text-5xl mb-4">Contact Us</h2>
-                <p class="text-on-dark-muted text-lg leading-relaxed">Ready to book your stay or have questions? Get in touch with us today!</p>
+                <h2 class="section-title mb-4">Contact Us</h2>
+                <p class="text-on-dark-muted text-lg leading-relaxed">Ready to book your stay or have questions? Get in touch with us today.</p>
             </div>
 
             <div class="grid md:grid-cols-2 gap-12">
